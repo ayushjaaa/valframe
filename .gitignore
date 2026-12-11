@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original PNG exports from Figma (site serves the WebP copies)
+/design-assets/
+
+# raw source photos dropped at repo root (unprocessed, not referenced by code)
+/*.png

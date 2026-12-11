@@ -1,26 +1,202 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: #e32828;
+  --color-page: #fafafa;
+  --color-hero: #e3e0db;
+  --font-display: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
+  --font-sans: "Helvetica Now Display", "Helvetica Neue", Helvetica, Arial,
+    sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: #000;
+  font-family: var(--font-sans);
+}
+
+/* ---------- motion ---------- */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* scroll reveal */
+.rv {
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 1.1s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+/* hidden start states apply only once JS has loaded (see layout.tsx) */
+.js .rv-up { opacity: 0; transform: translateY(48px); }
+.js .rv-fade { opacity: 0; }
+.js .rv-left { opacity: 0; transform: translateX(-56px); }
+.js .rv-right { opacity: 0; transform: translateX(56px); }
+.js .rv-zoom { opacity: 0; transform: scale(0.92); }
+.js .rv-line { transform: scaleX(0); transform-origin: left; }
+/* image wipe: the frame slides up while the picture counter-slides,
+   so it looks like a curtain lifting (transforms only; clip-path on the
+   target stops IntersectionObserver from ever firing in Chrome) */
+.js .rv-clip > * {
+  transform: translateY(101%);
+  transition: transform 1.3s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js .rv-clip > * > * {
+  transform: translateY(-101%) scale(1.15);
+  transition: transform 1.3s var(--ease-out), scale 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js .rv.in { opacity: 1; transform: none; }
+.js .rv-clip.in > *,
+.js .rv-clip.in > * > * { transform: none; }
+
+/* masked text reveal (word / letter slides up) */
+.tw {
+  display: inline-block;
+  text-indent: 0;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+.tw > span {
+  display: inline-block;
+}
+.js .tw > span {
+  transform: translateY(105%);
+  transition: transform 1s var(--ease-out);
+  transition-delay: calc(var(--i) * var(--st, 55ms) + var(--d, 0ms));
+}
+.js .tr.in .tw > span { transform: none; }
+
+/* hero intro */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-photo {
+  from { opacity: 0; transform: translateY(60px) scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+/* --intro waits for the page curtain (template.tsx) to lift */
+:root { --intro: 750ms; }
+.hero-in { animation: hero-in 1s var(--ease-out) both; animation-delay: calc(var(--d, 0ms) + var(--intro)); }
+.hero-photo { animation: hero-photo 1.4s var(--ease-out) both; animation-delay: calc(var(--d, 0ms) + var(--intro)); }
+
+/* page transition curtain */
+@keyframes curtain-up {
+  to { transform: translateY(-100%); }
+}
+@keyframes curtain-text {
+  to { opacity: 0; transform: translateY(-40px); }
+}
+.page-curtain { animation: curtain-up 0.8s var(--ease-out) 0.2s both; }
+.page-curtain > span { animation: curtain-text 0.45s ease-in 0.05s both; }
+
+/* contact form pop-up */
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+.modal[open] { animation: modal-in 0.5s var(--ease-out); }
+.modal[open]::backdrop { animation: backdrop-in 0.4s ease-out; }
+@keyframes modal-out {
+  to { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+@keyframes backdrop-out {
+  to { opacity: 0; }
+}
+.modal.closing { animation: modal-out 0.26s ease-in forwards; }
+.modal.closing::backdrop { animation: backdrop-out 0.26s ease-in forwards; }
+
+/* mobile menu */
+.mobile-menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 0.6s var(--ease-out), visibility 0s linear 0.6s;
+}
+.mobile-menu.is-open {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 0.6s var(--ease-out), visibility 0s;
+}
+.mobile-menu-link {
+  transform: translateY(105%);
+  transition: transform 0.7s var(--ease-out);
+}
+.mobile-menu.is-open .mobile-menu-link {
+  transform: none;
+  transition-delay: calc(0.15s + var(--i) * 0.06s);
+}
+.mobile-menu-foot { opacity: 0; transition: opacity 0.5s ease; }
+.mobile-menu.is-open .mobile-menu-foot { opacity: 1; transition-delay: 0.45s; }
+
+/* logo marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee-track.reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* testimonial slider */
+@keyframes slide-text-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+@keyframes slide-photo-in {
+  from { opacity: 0; transform: translateX(40px); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+@keyframes autoplay {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.slide-text { animation: slide-text-in 0.7s var(--ease-out) both; animation-delay: var(--slide-delay, 0ms); }
+.slide-photo { animation: slide-photo-in 0.9s var(--ease-out) both; }
+.slide-preview { animation: fade-in 0.8s ease both; }
+.autoplay-bar { animation: autoplay linear both; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-14px) rotate(4deg); }
+}
+.float { animation: float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .rv, .js .rv-clip > *, .js .rv-clip > * > *, .js .tw > span { transition: none !important; opacity: 1 !important; transform: none !important; }
+  .mobile-menu, .mobile-menu-link, .mobile-menu-foot { transition: none !important; }
+  .page-curtain { display: none; }
+  .marquee-track { animation: none; }
+  .slide-text, .slide-photo, .slide-preview { animation: none !important; }
+  :root { --intro: 0ms; }
+  .hero-in, .hero-photo, .float, .modal[open], .modal[open]::backdrop, .modal.closing, .modal.closing::backdrop { animation: none !important; }
+}
+
+/* keyboard focus: brand-red ring everywhere, white on red surfaces */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+.bg-brand :focus-visible {
+  outline-color: #fff;
+}
+
+/* 1px of the 1440px design canvas, capped so the hero stops growing past 1440 */
+.canvas {
+  --s: calc(min(100vw, 1440px) / 1440);
 }

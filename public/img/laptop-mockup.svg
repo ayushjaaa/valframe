@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" width="320" height="420">
+  <g transform="rotate(-45 170 150)">
+    <!-- Screen -->
+    <rect x="20" y="-30" width="260" height="180" rx="20" ry="20"
+          fill="#e3e3e3" stroke="#303030" stroke-width="7" />
+
+    <!-- Text bars inside screen -->
+    <rect x="60" y="30" width="110" height="16" rx="8" fill="#5a5a5a" />
+    <rect x="80" y="58" width="120" height="16" rx="8" fill="#5a5a5a" />
+    <rect x="100" y="86" width="110" height="16" rx="8" fill="#5a5a5a" />
+
+    <!-- Keyboard deck -->
+    <rect x="8" y="150" width="304" height="160" rx="22" ry="22"
+          fill="#9a9a9a" stroke="#7d7d7d" stroke-width="2" />
+
+    <!-- Key grid -->
+    <g fill="#474747">
+      <rect x="26" y="168" width="24" height="18" rx="4" /><rect x="56" y="168" width="24" height="18" rx="4" /><rect x="86" y="168" width="24" height="18" rx="4" /><rect x="116" y="168" width="24" height="18" rx="4" /><rect x="146" y="168" width="24" height="18" rx="4" /><rect x="176" y="168" width="24" height="18" rx="4" /><rect x="206" y="168" width="24" height="18" rx="4" /><rect x="236" y="168" width="24" height="18" rx="4" /><rect x="266" y="168" width="26" height="18" rx="4" />
+
+      <rect x="26" y="192" width="24" height="18" rx="4" /><rect x="56" y="192" width="24" height="18" rx="4" /><rect x="86" y="192" width="24" height="18" rx="4" /><rect x="116" y="192" width="24" height="18" rx="4" /><rect x="146" y="192" width="24" height="18" rx="4" /><rect x="176" y="192" width="24" height="18" rx="4" /><rect x="206" y="192" width="24" height="18" rx="4" /><rect x="236" y="192" width="24" height="18" rx="4" /><rect x="266" y="192" width="26" height="18" rx="4" />
+
+      <rect x="26" y="216" width="24" height="18" rx="4" /><rect x="56" y="216" width="24" height="18" rx="4" /><rect x="86" y="216" width="24" height="18" rx="4" /><rect x="116" y="216" width="24" height="18" rx="4" /><rect x="146" y="216" width="24" height="18" rx="4" /><rect x="176" y="216" width="24" height="18" rx="4" />
+    </g>
+
+    <!-- Trackpad -->
+    <rect x="96" y="248" width="140" height="48" rx="12"
+          fill="#c4c4c4" stroke="#8f8f8f" stroke-width="2" />
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+.wrap {
+  position: relative;
+}
+
+.print {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 12px rgba(14, 32, 23, 0.18));
+  transform: rotate(var(--rot, 0deg)) scale(1);
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s ease;
+  will-change: opacity, transform;
+}
+
+.print.fade {
+  opacity: 0;
+  transform: rotate(var(--rot, 0deg)) scale(0.55) translateY(-14px);
+}
