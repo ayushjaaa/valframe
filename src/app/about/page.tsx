@@ -11,7 +11,7 @@ import { ContactButton } from "@/components/contact";
 import { Section, SectionIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "About Us — Valframe Web Solutions",
+  title: "About Us",
   description:
     "Valframe is a creative studio where modern creativity meets strategic direction to build iconic brands.",
 };
@@ -61,7 +61,7 @@ function Story() {
         </div>
 
         <div className="flex flex-col gap-8 lg:flex-row">
-          <Reveal className="flex flex-1 flex-col justify-between gap-12 rounded-[20px] bg-white p-8 md:p-[50px]">
+          <Reveal variant="clip" className="flex flex-1 flex-col justify-between gap-12 overflow-hidden rounded-[20px] bg-white p-8 md:p-[50px]">
             <div className="flex flex-col gap-6 text-[18px] leading-[1.4] text-black/60 md:text-[20px]">
               <p className="text-[26px] leading-[1.3] font-medium text-black capitalize md:text-[34px]">
                 We started Valframe to close the gap between beautiful and effective.
@@ -81,7 +81,7 @@ function Story() {
             </ContactButton>
           </Reveal>
 
-          <Reveal delay={150} className="group relative flex min-h-[480px] flex-1 flex-col justify-between overflow-hidden rounded-[20px] p-8 text-white md:p-10">
+          <Reveal variant="clip" delay={200} className="group relative flex min-h-[480px] flex-1 flex-col justify-between overflow-hidden rounded-[20px] p-8 text-white md:p-10">
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <img loading="lazy" decoding="async"
                 alt=""
@@ -122,7 +122,7 @@ function Values() {
         </div>
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
-            <Reveal key={v.tag} delay={i * 120}>
+            <Reveal key={v.tag} variant="blur" delay={i * 120}>
               <div
                 className={`flex h-full min-h-[360px] flex-col items-start justify-between rounded-[20px] p-[30px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 ${
                   i === 1 ? "bg-[linear-gradient(180deg,#f9f9f9_0%,#fbdfdf_141.94%)]" : "border border-black/[0.06] bg-[#f2f2f2]"
@@ -187,18 +187,145 @@ function Team() {
   );
 }
 
+const spokes = [
+  { tag: "Canada", flag: "🇨🇦" },
+  { tag: "United States", flag: "🇺🇸" },
+] as const;
+
+const mapFlags = [
+  { tag: "Canada", flag: "🇨🇦", left: "25.5%", top: "30%" },
+  { tag: "United States", flag: "🇺🇸", left: "22.8%", top: "36.5%" },
+] as const;
+
+const partnerPoints = [
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 stroke-brand" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3.5 2" />
+      </svg>
+    ),
+    label: "Aligned Working Hours",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 stroke-brand" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+      </svg>
+    ),
+    label: "Direct Communication",
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" className="size-6 stroke-brand" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 3 2 8l10 5 10-5-10-5Z" />
+        <path d="M2 13l10 5 10-5" />
+      </svg>
+    ),
+    label: "Dedicated Delivery",
+  },
+] as const;
+
+function Coverage() {
+  return (
+    <Section id="coverage">
+      <div className="flex flex-col items-center gap-[60px]">
+        <div className="flex flex-col items-center gap-6 text-center">
+          <Reveal className="flex items-center gap-4">
+            <span className="h-px w-10 bg-brand" />
+            <span className="text-[14px] leading-none font-medium tracking-wide uppercase">How We Partner</span>
+            <span className="h-px w-10 bg-brand" />
+          </Reveal>
+
+          <TextReveal
+            parts={[
+              "Built here. Connected",
+              { text: "everywhere.", className: "text-brand" },
+            ]}
+            className="font-display text-[42px] leading-[1.05] uppercase md:text-[64px] lg:text-[76px]"
+          />
+
+          <Reveal as="p" delay={150} className="max-w-[640px] text-[18px] leading-[1.4] text-black/60 md:text-[20px]">
+            From India to international markets, we build digital platforms around your business, with
+            direct communication and aligned working hours.
+          </Reveal>
+        </div>
+
+        {/* Below md the image gets too small to read — swapped for a plain stacked list. */}
+        <Reveal variant="blur" className="relative hidden w-full overflow-hidden rounded-[20px] md:block">
+          <img
+            alt="World map connecting Canada and the United States to Valframe's team in India"
+            src="/img/partner-map.png"
+            className="block w-full"
+          />
+          {mapFlags.map((m) => (
+            <span
+              key={m.tag}
+              className="absolute flex -translate-x-1/2 -translate-y-[calc(100%+10px)] items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-[13px] leading-none font-medium whitespace-nowrap shadow-[0_2px_10px_rgba(0,0,0,0.08)]"
+              style={{ left: m.left, top: m.top }}
+            >
+              <span className="text-[16px] leading-none">{m.flag}</span>
+              {m.tag}
+            </span>
+          ))}
+        </Reveal>
+
+        <Reveal variant="blur" className="flex w-full flex-col gap-3 rounded-[20px] bg-[#f6f6f4] p-4 md:hidden">
+          <div className="flex items-center gap-3 rounded-[14px] bg-white p-4">
+            <span className="flex size-8 items-center justify-center rounded-full bg-brand font-display text-[16px] text-white">
+              V
+            </span>
+            <span className="text-[20px] leading-none">🇮🇳</span>
+            <div className="flex flex-col leading-[1.2]">
+              <span className="text-[15px] font-medium">India</span>
+              <span className="text-[12px] text-black/50">Valframe HQ</span>
+            </div>
+          </div>
+          {spokes.map((s) => (
+            <div key={s.tag} className="flex items-center gap-3 rounded-[14px] bg-white p-4">
+              <span className="text-[22px] leading-none">{s.flag}</span>
+              <span className="text-[15px] font-medium">{s.tag}</span>
+              <span className="relative ml-auto flex size-2.5 shrink-0">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand/60" />
+                <span className="relative inline-flex size-2.5 rounded-full bg-brand" />
+              </span>
+            </div>
+          ))}
+        </Reveal>
+
+        <Reveal className="flex w-full flex-col items-center gap-10 border-t border-black/10 pt-10 sm:flex-row sm:justify-center sm:gap-0">
+          {partnerPoints.map((p, i) => (
+            <div
+              key={p.label}
+              className={`flex items-center gap-3 px-10 ${i > 0 ? "sm:border-l sm:border-black/10" : ""}`}
+            >
+              {p.icon}
+              <span className="text-[15px] leading-tight font-medium whitespace-nowrap uppercase">{p.label}</span>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </Section>
+  );
+}
+
 export default function AboutPage() {
   return (
     <main id="main">
-      <AboutHero />
-      <Story />
-      <Stats />
-      <Values />
-      <Process />
-      <Team />
-      <Trusted />
-      <StartCta />
-      <Footer />
+      <div className="sticky top-0 z-0">
+        <AboutHero />
+      </div>
+      <div className="relative z-10 -mt-6 rounded-t-[32px] bg-[var(--color-page)] md:-mt-8">
+        <Story />
+        <Stats />
+        <Values />
+        <Process />
+        <Team />
+        <Coverage />
+        <Trusted />
+        <StartCta />
+        <Footer />
+      </div>
     </main>
   );
 }

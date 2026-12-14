@@ -1,0 +1,291 @@
+/* ==============================
+   01. Parent section
+============================== */
+
+.section {
+  --background: #f2f0f7;
+  --primary: #151519;
+  --secondary: #626168;
+  --accent: #9364df;
+  --divider: #d9c9ef;
+
+  width: 100%;
+
+  background: linear-gradient(115deg, #f1f0f5 0%, #f2f0f7 55%, #efedf5 100%);
+
+  font-family: "Inter", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* ==============================
+   02. Main content container
+============================== */
+
+.container {
+  width: 100%;
+  max-width: 1800px;
+
+  margin-inline: auto;
+
+  padding: 64px 48px 80px;
+}
+
+/* ==============================
+   03. Top horizontal line
+============================== */
+
+.topLine {
+  width: 100%;
+  height: 1px;
+
+  background: #b99aee;
+}
+
+/* ==============================
+   04. Section label
+============================== */
+
+.sectionLabel {
+  margin: 30px 0 0;
+
+  color: var(--primary);
+
+  font-size: 15px;
+  font-weight: 500;
+
+  line-height: 1.3;
+  letter-spacing: 0.15em;
+
+  text-transform: uppercase;
+}
+
+/* ==============================
+   05. Four-column statistics grid
+============================== */
+
+.statsGrid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  margin-top: 40px;
+
+  gap: 0;
+}
+
+/* ==============================
+   06. Individual statistic
+============================== */
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  min-width: 0;
+
+  padding-inline: 32px;
+  padding-block: 0 8px;
+
+  gap: 18px;
+
+  border-right: 1px solid var(--divider);
+}
+
+.statItem:first-child {
+  padding-left: 0;
+}
+
+.statItem:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+
+/* ==============================
+   07. Small lavender number
+============================== */
+
+.statNumber {
+  display: inline-block;
+
+  color: var(--accent);
+
+  font-size: 20px;
+  font-weight: 500;
+
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==============================
+   08. Main statistic typography
+============================== */
+
+.statValue {
+  margin: 0;
+
+  color: var(--primary);
+
+  font-size: clamp(36px, 4.3vw, 76px);
+  font-weight: 500;
+
+  line-height: 1.07;
+  letter-spacing: -0.065em;
+
+  white-space: nowrap;
+}
+
+/* ==============================
+   09. Supporting description
+============================== */
+
+.statDescription {
+  max-width: 290px;
+
+  margin: 0;
+
+  color: var(--secondary);
+
+  font-size: clamp(14px, 1.35vw, 21px);
+  font-weight: 400;
+
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+}
+
+/* ==============================
+   10. Smaller desktop
+============================== */
+
+@media (max-width: 1200px) {
+  .container {
+    padding: 48px 32px 56px;
+  }
+
+  .statItem {
+    padding-inline: 24px;
+    gap: 14px;
+  }
+
+  .statValue {
+    font-size: clamp(32px, 4vw, 48px);
+  }
+}
+
+/* ==============================
+   11. Tablet: two columns
+============================== */
+
+@media (max-width: 900px) {
+  .container {
+    padding: 40px 28px 48px;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    row-gap: 32px;
+
+    margin-top: 32px;
+  }
+
+  .statItem {
+    padding-inline: 24px;
+    padding-bottom: 20px;
+  }
+
+  .statItem:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .statItem:nth-child(even) {
+    padding-right: 0;
+
+    border-right: none;
+  }
+
+  .statItem:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .statValue {
+    font-size: clamp(38px, 6vw, 60px);
+  }
+
+  .statDescription {
+    font-size: 16px;
+  }
+}
+
+/* ==============================
+   12. Mobile
+============================== */
+
+@media (max-width: 600px) {
+  .container {
+    padding: 32px 22px 40px;
+  }
+
+  .sectionLabel {
+    margin-top: 20px;
+
+    font-size: 11px;
+    letter-spacing: 0.13em;
+  }
+
+  .statsGrid {
+    margin-top: 28px;
+    row-gap: 24px;
+  }
+
+  .statItem {
+    padding-inline: 16px;
+    padding-bottom: 20px;
+
+    gap: 12px;
+  }
+
+  .statNumber {
+    font-size: 15px;
+  }
+
+  .statValue {
+    font-size: clamp(23px, 6.1vw, 36px);
+
+    letter-spacing: -0.055em;
+  }
+
+  .statDescription {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* ==============================
+   13. Very small mobile
+============================== */
+
+@media (max-width: 360px) {
+  .container {
+    padding-inline: 18px;
+  }
+
+  .statItem {
+    padding-inline: 12px;
+  }
+
+  .statValue {
+    font-size: 23px;
+  }
+}

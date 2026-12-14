@@ -1,0 +1,1058 @@
+/* =====================================
+   01. SECTION & DESIGN TOKENS
+===================================== */
+
+.section {
+  --purple: #6b3aac;
+  --accent: #a993df;
+  --dark: #151519;
+  --muted: #909096;
+  --text: #111113;
+  --gradient: linear-gradient(105deg, #6b3aac, #cc66ff);
+
+  width: 100%;
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    #1d1c23,
+    #131316 85%
+  );
+
+  font-family: "Inter", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   02. PARENT CONTAINER
+===================================== */
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+
+  margin-inline: auto;
+
+  padding:
+    clamp(32px, 2.6cqw, 48px)
+    clamp(24px, 5.33cqw, 100px)
+    clamp(32px, 2.6cqw, 48px);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.8cqw;
+}
+
+/* =====================================
+   03. EDITORIAL HEADER
+===================================== */
+
+.header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 4cqw;
+}
+
+.bigNumber {
+  position: absolute;
+  top: -3cqw;
+  right: 0;
+
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  color: #ffffff;
+  opacity: 0.06;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.2cqw;
+}
+
+.eyebrow {
+  font-size: clamp(12px, 1.05cqw, 17px);
+  font-weight: 400;
+
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+
+  color: #b9a0df;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  font-size: 5.2cqw;
+  font-weight: 400;
+
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+
+  color: #f5f5f7;
+}
+
+.headingAccent {
+  color: #929299;
+}
+
+.introduction {
+  width: 33%;
+  flex-shrink: 0;
+
+  margin: 0;
+
+  font-size: clamp(16px, 1.45cqw, 24px);
+  font-weight: 400;
+
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+
+  color: #c2c2ca;
+}
+
+/* =====================================
+   04. INTERFACE STAGE
+===================================== */
+
+.interfaceStage {
+  width: 100%;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.browser {
+  container-type: inline-size;
+
+  width: 76%;
+  margin-inline: auto;
+
+  overflow: hidden;
+
+  border: 1px solid #77727f;
+  border-radius: 1.45cqw;
+
+  background: #ffffff;
+
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================
+   05. BROWSER CHROME
+===================================== */
+
+.browserHeader {
+  display: flex;
+  align-items: center;
+
+  gap: 24px;
+
+  height: 2.8cqw;
+  padding-inline: 1.3cqw;
+
+  background: #232328;
+
+  border-bottom: 1px solid #38383e;
+}
+
+.browserDots {
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+}
+
+.browserDots span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #ed7775;
+}
+
+.browserDots span:nth-child(2) {
+  background: #e5be61;
+}
+
+.browserDots span:nth-child(3) {
+  background: #70bb7b;
+}
+
+.browserAddress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40%;
+  height: 65%;
+
+  margin-inline: auto;
+
+  border-radius: 5px;
+
+  background: #34343a;
+
+  color: #c9c9ce;
+
+  font-size: 0.85cqw;
+}
+
+/* =====================================
+   06. PRODUCT TWO-COLUMN LAYOUT
+===================================== */
+
+.productLayout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 2.6cqw;
+
+  padding: 2.4cqw;
+
+  color: var(--text);
+}
+
+/* =====================================
+   07. LEFT PRODUCT GALLERY
+===================================== */
+
+.gallery {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 24cqw;
+
+  padding: 2.4cqw;
+
+  background: #f6f6f7;
+
+  border-radius: 1.3cqw;
+}
+
+.galleryImage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  gap: 1.2cqw;
+
+  background: #ffffff;
+
+  color: #9a94a3;
+}
+
+.galleryImage svg {
+  width: 6.5cqw;
+  height: 6.5cqw;
+
+  color: #c2b4d8;
+}
+
+.galleryImage span {
+  font-size: 1.1cqw;
+}
+
+.flavourSwatches {
+  position: relative;
+
+  display: flex;
+  align-items: flex-end;
+
+  height: 9cqw;
+}
+
+.flavourSwatches span {
+  display: block;
+
+  width: 3.4cqw;
+  border-radius: 0.6cqw 0.6cqw 0.3cqw 0.3cqw;
+
+  margin: 0 -0.4cqw;
+}
+
+.swatchA {
+  height: 6.4cqw;
+  background: linear-gradient(180deg, #d8c9f0 0%, #a993df 100%);
+}
+
+.swatchB {
+  height: 9cqw;
+  background: linear-gradient(180deg, #9b7fd1 0%, #6b3aac 100%);
+  z-index: 1;
+}
+
+.swatchC {
+  height: 5cqw;
+  background: linear-gradient(180deg, #e4d9f5 0%, #c2b4d8 100%);
+}
+
+.galleryCaption {
+  position: absolute;
+
+  bottom: 0.9cqw;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  color: #909096;
+
+  font-size: 0.9cqw;
+  white-space: nowrap;
+}
+
+/* Gallery arrows */
+
+.galleryArrow {
+  position: absolute;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.7cqw;
+  height: 2.7cqw;
+
+  border-radius: 50%;
+  border: 1px solid #d4d4d8;
+
+  background: #ffffff;
+
+  color: #151519;
+}
+
+.galleryArrow svg {
+  width: 1.4cqw;
+  height: 1.4cqw;
+}
+
+.leftArrow {
+  left: 0.75cqw;
+}
+
+.rightArrow {
+  right: 0.75cqw;
+}
+
+/* =====================================
+   08. RIGHT PRODUCT INFORMATION
+===================================== */
+
+.productInformation {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 1.6cqw;
+}
+
+.statusBadges {
+  display: flex;
+  align-items: center;
+
+  gap: 0.6cqw;
+}
+
+.categoryBadge,
+.stockBadge {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 2.35cqw;
+
+  padding: 0.5cqw 1cqw;
+
+  border-radius: 100px;
+
+  font-size: 0.95cqw;
+  line-height: 1;
+}
+
+.categoryBadge {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.stockBadge {
+  background: #e0efdf;
+  color: #287c2d;
+}
+
+.productTitle {
+  margin: 0;
+
+  font-size: 2.65cqw;
+  font-weight: 500;
+
+  line-height: 1.13;
+  letter-spacing: -0.045em;
+}
+
+/* =====================================
+   09. MAIN QUANTITY ROW
+===================================== */
+
+.quantityRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1cqw;
+
+  padding-block: 1cqw;
+}
+
+.quantityRow p {
+  margin: 0;
+
+  font-size: 1.05cqw;
+  color: #77777c;
+}
+
+.quantityRow strong {
+  color: #151519;
+  font-weight: 500;
+}
+
+.mainCounter {
+  display: flex;
+  align-items: center;
+
+  gap: 1.1cqw;
+}
+
+.minusCircle,
+.plusCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.7cqw;
+  height: 2.7cqw;
+
+  border-radius: 50%;
+}
+
+.minusCircle {
+  border: 1px solid #d3d3d7;
+  background: #ffffff;
+}
+
+.plusCircle {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.minusCircle svg,
+.plusCircle svg {
+  width: 1.3cqw;
+  height: 1.3cqw;
+}
+
+.mainQuantity {
+  font-size: 1.25cqw;
+  font-weight: 500;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+
+  background: #e5e5e8;
+}
+
+/* =====================================
+   10. VARIANT HEADER
+===================================== */
+
+.variantHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+.variantHeader h4 {
+  margin: 0;
+
+  font-size: 1.7cqw;
+  font-weight: 500;
+
+  letter-spacing: -0.035em;
+}
+
+.filterGroup {
+  display: flex;
+  align-items: center;
+
+  gap: 0.65cqw;
+}
+
+.filter,
+.activeFilter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 2.85cqw;
+
+  padding-inline: 1.2cqw;
+
+  border-radius: 100px;
+
+  font-size: 1cqw;
+  white-space: nowrap;
+}
+
+.activeFilter {
+  background: var(--purple);
+  color: #ffffff;
+}
+
+.filter {
+  border: 1px solid #d4d4da;
+  color: #151519;
+}
+
+/* =====================================
+   11. TWO-COLUMN VARIANT CARD GRID
+===================================== */
+
+.variantGridWrapper {
+  position: relative;
+
+  padding-right: 0.9cqw;
+}
+
+.variantGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 0.9cqw;
+}
+
+.scrollTrack {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  bottom: 0;
+
+  width: 3px;
+
+  border-radius: 100px;
+
+  background: #ededef;
+}
+
+.scrollTrack span {
+  display: block;
+
+  width: 100%;
+  height: 38%;
+
+  border-radius: 100px;
+
+  background: #c7bbe0;
+}
+
+/* =====================================
+   12. INDIVIDUAL VARIANT CARD
+===================================== */
+
+.variantCard {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.65cqw;
+
+  min-width: 0;
+  min-height: 4.6cqw;
+
+  padding: 0.9cqw 1.25cqw;
+
+  border: 1px solid #e1dfe6;
+  border-radius: 0.78cqw;
+
+  background: #ffffff;
+
+  color: var(--text);
+
+  font-size: 1.17cqw;
+  font-weight: 400;
+
+  letter-spacing: -0.025em;
+}
+
+/* Selected state */
+
+.selectedCard {
+  border-color: var(--purple);
+
+  box-shadow: inset 0 0 0 1px var(--purple);
+
+  background: #f3edf9;
+}
+
+.selectedIndicator {
+  position: absolute;
+
+  top: -0.45cqw;
+  left: -0.45cqw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.3cqw;
+  height: 1.3cqw;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  background: var(--purple);
+
+  color: #ffffff;
+}
+
+/* Unavailable state */
+
+.unavailableCard {
+  border-style: dashed;
+  border-color: #d8d8dd;
+
+  background: #f8f8f9;
+
+  color: #b5b5bc;
+}
+
+.unavailableCard .counterIcon {
+  color: #c7c7cd;
+}
+
+.variantName {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.variantCounter {
+  display: flex;
+  align-items: center;
+
+  gap: 0.65cqw;
+
+  flex-shrink: 0;
+}
+
+.counterIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 1.3cqw;
+  height: 1.3cqw;
+
+  color: #85858d;
+}
+
+.counterIcon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.quantity {
+  min-width: 1.1cqw;
+
+  text-align: center;
+
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+/* =====================================
+   13. PERSISTENT SUMMARY BAR
+===================================== */
+
+.summaryBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 1.5cqw;
+
+  padding: 1.6cqw 2.4cqw;
+
+  border-top: 1px solid #e5e5e8;
+
+  background: #faf9fb;
+}
+
+.summaryLeft {
+  display: flex;
+  align-items: center;
+
+  gap: 1cqw;
+
+  min-width: 0;
+}
+
+.summaryThumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 3.2cqw;
+  height: 3.2cqw;
+
+  border-radius: 0.7cqw;
+
+  background: #ece7f3;
+
+  color: #a98fd3;
+}
+
+.summaryThumbnail svg {
+  width: 1.5cqw;
+  height: 1.5cqw;
+}
+
+.summaryInformation {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 0.5cqw;
+}
+
+.summaryInformation h4 {
+  margin: 0;
+
+  font-size: 1.2cqw;
+  font-weight: 500;
+
+  color: var(--text);
+}
+
+.selectedChips {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 0.5cqw;
+}
+
+.selectedChip {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.25cqw 0.75cqw;
+
+  border-radius: 100px;
+
+  background: #eee7f7;
+
+  color: var(--purple);
+
+  font-size: 0.95cqw;
+  white-space: nowrap;
+}
+
+.summaryRight {
+  display: flex;
+  align-items: center;
+
+  gap: 0.9cqw;
+
+  flex-shrink: 0;
+}
+
+.summaryCount {
+  font-size: 1.1cqw;
+  font-weight: 500;
+
+  color: var(--text);
+}
+
+.summaryBadge {
+  display: inline-flex;
+  align-items: center;
+
+  height: 2.5cqw;
+
+  padding-inline: 1.1cqw;
+
+  border-radius: 100px;
+
+  background: var(--purple);
+
+  color: #ffffff;
+
+  font-size: 1cqw;
+  white-space: nowrap;
+}
+
+/* =====================================
+   14. FIGURE CAPTION
+===================================== */
+
+.figureCaption {
+  margin: 0;
+  padding-left: 0.3cqw;
+
+  color: #85858d;
+
+  font-size: 0.95cqw;
+}
+
+/* =====================================
+   15. DESIGN NOTES
+===================================== */
+
+.designNotes {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 1.6cqw;
+
+  margin-top: 0.5cqw;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.6cqw;
+
+  padding-top: 1.2cqw;
+
+  border-top: 1px solid #38383e;
+}
+
+.note span {
+  color: #b9a0df;
+
+  font-size: 1cqw;
+  font-weight: 500;
+}
+
+.note h3 {
+  margin: 0;
+
+  color: #f5f5f7;
+
+  font-size: 1.35cqw;
+  font-weight: 500;
+
+  letter-spacing: -0.02em;
+}
+
+.note p {
+  margin: 0;
+
+  color: #a0a0a7;
+
+  font-size: 1.05cqw;
+  line-height: 1.5;
+}
+
+/* =====================================
+   16. TABLET
+===================================== */
+
+@media (max-width: 1050px) {
+  .container {
+    padding: 48px 28px;
+    gap: 36px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 20px;
+  }
+
+  .heading {
+    font-size: clamp(40px, 6.5vw, 60px);
+  }
+
+  .introduction {
+    width: 100%;
+    max-width: 560px;
+
+    font-size: 17px;
+  }
+
+  .productLayout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+
+    padding: 24px;
+  }
+
+  .gallery {
+    min-height: 280px;
+    padding: 24px;
+  }
+
+  .galleryImage svg {
+    width: 60px;
+    height: 60px;
+  }
+
+  .galleryImage span,
+  .galleryCaption {
+    font-size: 13px;
+  }
+
+  .productTitle {
+    font-size: 28px;
+  }
+
+  .variantHeader h4 {
+    font-size: 19px;
+  }
+
+  .variantGrid {
+    gap: 10px;
+  }
+
+  .variantCard {
+    font-size: 14px;
+    padding: 12px 14px;
+  }
+
+  .summaryBar {
+    padding: 20px 24px;
+  }
+
+  .designNotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .note h3 {
+    font-size: 18px;
+  }
+
+  .note p {
+    font-size: 14px;
+  }
+}
+
+/* =====================================
+   17. MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .container {
+    padding: 40px 20px;
+  }
+
+  .browser {
+    border-radius: 18px;
+  }
+
+  .browserHeader {
+    height: 34px;
+    padding-inline: 14px;
+  }
+
+  .browserAddress {
+    font-size: 11px;
+  }
+
+  .statusBadges {
+    gap: 8px;
+  }
+
+  .categoryBadge,
+  .stockBadge {
+    height: 28px;
+    font-size: 12px;
+  }
+
+  .quantityRow {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 12px;
+  }
+
+  .variantGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryBar {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 16px;
+  }
+
+  .summaryRight {
+    align-self: flex-end;
+  }
+
+  .designNotes {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

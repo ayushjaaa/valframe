@@ -138,26 +138,37 @@ export default function Hero() {
       </div>
 
       {/* Mobile / tablet */}
-      <div className="relative px-5 pt-24 pb-10 md:px-10 lg:hidden">
+      <div className="relative overflow-hidden px-5 pt-24 pb-12 sm:px-8 md:px-10 lg:hidden">
         <div className="pointer-events-none absolute -bottom-40 -left-40 size-[420px] rounded-full bg-[#f5a524]/50 blur-[90px]" />
         <div className="pointer-events-none absolute -right-40 bottom-0 size-[420px] rounded-full bg-[#ef8b04]/60 blur-[90px]" />
+
         <TextReveal
           as="h1"
           parts="Momentum"
           by="char"
           stagger={70}
           delay={750}
-          className="relative text-center font-display text-[25vw] leading-[1.05] text-brand uppercase"
+          className="relative z-0 text-center font-display text-[22vw] leading-[1.05] text-brand uppercase sm:text-[19vw]"
         />
-        <img alt="Portrait of a creative developer in a burgundy outfit" src="/img/hero-bg.webp" style={d(250)} className="hero-photo relative mx-auto -mt-[6vw] w-full max-w-[520px]" />
-        <div className="hero-in relative -mt-10 flex flex-col gap-8" style={d(700)}>
-          <p className="max-w-[365px] text-[18px] leading-[1.2] font-light">
+
+        <div className="relative z-10 mx-auto -mt-[13vw] w-full max-w-[420px] sm:-mt-[11vw]">
+          <img
+            alt="Portrait of a creative developer in a burgundy outfit"
+            src="/img/hero-bg.webp"
+            fetchPriority="high"
+            style={d(250)}
+            className="hero-photo block w-full"
+          />
+        </div>
+
+        <div className="hero-in relative z-10 mt-7 flex flex-col gap-7" style={d(700)}>
+          <p className="mx-auto max-w-[420px] text-center text-[17px] leading-[1.35] font-light sm:text-[18px]">
             Your wholesalers and e-commerce buyers are still ordering by email. We build a custom B2B portal on Shopify headless and CRM, built around how you actually sell.
           </p>
-          <div className="flex flex-col items-start gap-4 text-[20px]">
-            <Customers size="48px" />
+          <div className="flex flex-col items-center gap-4 text-[18px] sm:text-[20px]">
+            <Customers size="44px" />
           </div>
-          <div className="max-w-full origin-top-left max-sm:scale-[0.85]">
+          <div className="max-w-full origin-top-left scale-[0.92] sm:scale-100">
             <HeroCards />
           </div>
         </div>

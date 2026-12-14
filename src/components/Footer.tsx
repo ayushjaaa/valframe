@@ -80,6 +80,11 @@ export default function Footer() {
           </ul>
           )}
           <div className="flex flex-col gap-2 lg:items-end">
+            {site.whatsapp && (
+              <a href={`tel:+${site.whatsapp}`} className="text-[18px] leading-[1.2] font-medium underline-offset-4 hover:underline">
+                +{site.whatsapp.slice(0, 2)} {site.whatsapp.slice(2, 7)} {site.whatsapp.slice(7)}
+              </a>
+            )}
             {site.email && (
               <a href={`mailto:${site.email}`} className="text-[18px] leading-[1.2] font-medium underline-offset-4 hover:underline">
                 {site.email}
@@ -89,6 +94,11 @@ export default function Footer() {
             <p className="text-[14px] leading-[1.2] uppercase md:text-[16px] lg:whitespace-nowrap">
               © 2026 Valframe Web Solutions. All rights reserved.
             </p>
+            <div className="flex gap-3 text-[14px] leading-[1.2] text-white/80">
+              <Link href="/privacy" className="hover:underline">Privacy Policy</Link>
+              <span aria-hidden="true">·</span>
+              <Link href="/terms" className="hover:underline">Terms</Link>
+            </div>
             <CookieSettingsLink className="text-[14px] leading-[1.2] text-white/80" />
           </div>
         </Reveal>

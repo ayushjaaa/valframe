@@ -1,0 +1,926 @@
+/* =====================================
+   01. SECTION & DESIGN TOKENS
+===================================== */
+
+.section {
+  --background: #f1eff8;
+  --text-primary: #151519;
+  --text-secondary: #73737d;
+  --heading-accent: #96939f;
+
+  --purple: #6425a0;
+  --lavender: #a993df;
+  --selected-background: #eee7f8;
+  --border: #dfdce5;
+
+  position: relative;
+
+  width: 100%;
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 65%,
+      rgba(211, 197, 237, 0.32),
+      transparent 65%
+    ),
+    linear-gradient(
+      120deg,
+      #f1eff7 0%,
+      #efedf8 55%,
+      #edebf6 100%
+    );
+
+  font-family: "Inter", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   02. PARENT CONTAINER
+
+   Reference: 1536 × 1024px
+   Horizontal padding: 82px
+===================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  padding:
+    2.15cqw
+    5.34cqw
+    2.8cqw;
+}
+
+/* =====================================
+   03. HEADER LAYOUT
+===================================== */
+
+.header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 4cqw;
+}
+
+.bigNumber {
+  position: absolute;
+  top: -2.5cqw;
+  right: 0;
+
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  color: var(--purple);
+  opacity: 0.08;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+
+  gap: 1.3cqw;
+}
+
+/* =====================================
+   04. SECTION EYEBROW
+===================================== */
+
+.eyebrow {
+  color: #8453b9;
+
+  font-size: 1.3cqw;
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: 0.015em;
+
+  text-transform: uppercase;
+}
+
+/* =====================================
+   05. MAIN EDITORIAL HEADING
+===================================== */
+
+.heading {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 5.2cqw;
+  font-weight: 400;
+
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+
+.heading span {
+  display: block;
+}
+
+.headingAccent {
+  color: var(--heading-accent);
+}
+
+/* =====================================
+   06. TOP RIGHT DESCRIPTION
+===================================== */
+
+.introduction {
+  flex-shrink: 0;
+
+  width: 35.2cqw;
+
+  margin: 1.5cqw 0 0;
+
+  color: var(--text-primary);
+
+  font-size: 2.08cqw;
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+/* =====================================
+   07. CENTERED MENU COMPOSITION
+
+   Reference menu width: 1120px
+===================================== */
+
+.menuStage {
+  position: relative;
+
+  width: 72.92cqw;
+
+  margin:
+    1.6cqw
+    auto
+    0;
+
+  padding: 0;
+}
+
+/* =====================================
+   08. ANNOTATION GRID
+
+   Matches the columns below
+===================================== */
+
+.annotationsGrid {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    31.6%
+    33.4%
+    35%;
+
+  height: 3.6cqw;
+
+  z-index: 3;
+}
+
+/* Individual annotation */
+
+.annotation {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 0.65cqw;
+}
+
+.annotationLabel {
+  color: #6425a0;
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+
+  white-space: nowrap;
+}
+
+/* Dotted vertical connector */
+
+.annotationLine {
+  width: 1px;
+  height: 3.3cqw;
+
+  flex-shrink: 0;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    #aa8fd6 0px,
+    #aa8fd6 3px,
+    transparent 3px,
+    transparent 7px
+  );
+}
+
+/* Lavender endpoint */
+
+.annotationDot {
+  position: absolute;
+
+  top: 5.2cqw;
+  left: 50%;
+
+  width: 0.72cqw;
+  height: 0.72cqw;
+
+  transform: translateX(-50%);
+
+  border-radius: 50%;
+
+  background: #af91dc;
+
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6);
+}
+
+/* =====================================
+   09. MAIN FLOATING MENU
+===================================== */
+
+.megaMenu {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    31.6%
+    33.4%
+    35%;
+
+  width: 100%;
+  min-height: 13.5cqw;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(216, 211, 226, 0.65);
+  border-radius: 1.56cqw;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 1.3cqw 2.6cqw rgba(100, 78, 139, 0.13),
+    0 0.25cqw 0.7cqw rgba(100, 78, 139, 0.04);
+}
+
+/* =====================================
+   10. INDIVIDUAL MENU COLUMNS
+===================================== */
+
+.menuColumn {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  padding:
+    2.35cqw
+    1.82cqw
+    2.4cqw;
+}
+
+.menuColumn:not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+
+.categoryColumn {
+  padding-top: 2.35cqw;
+  padding-inline: 1.95cqw 1.5cqw;
+}
+
+.productColumn {
+  padding-left: 2.02cqw;
+}
+
+/* =====================================
+   11. CATEGORY LIST
+===================================== */
+
+.categoryList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.55cqw;
+}
+
+/* =====================================
+   12. SHARED MENU ROWS
+===================================== */
+
+.menuRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  min-height: 3.05cqw;
+
+  padding-inline: 1.3cqw;
+
+  border-radius: 0.85cqw;
+
+  color: var(--text-secondary);
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+
+  gap: 0.8cqw;
+}
+
+.categoryList .menuRow {
+  min-height: 3.85cqw;
+}
+
+/* Selected row */
+
+.activeRow {
+  color: #7022ad;
+
+  background: linear-gradient(
+    110deg,
+    #eee6f9 0%,
+    #ebe3f7 100%
+  );
+}
+
+/* Chevron icon */
+
+.chevron {
+  flex-shrink: 0;
+
+  width: 1.17cqw;
+  height: 1.17cqw;
+}
+
+/* =====================================
+   13. COLUMN HEADING
+===================================== */
+
+.columnTitle {
+  margin: 0;
+
+  color: #151519;
+
+  font-size: 1.56cqw;
+  font-weight: 500;
+
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+
+/* =====================================
+   14. SEARCH FIELD VISUAL
+===================================== */
+
+.searchField {
+  display: flex;
+  align-items: center;
+
+  gap: 0.8cqw;
+
+  width: 100%;
+  height: 2.67cqw;
+
+  padding-inline: 1.03cqw;
+
+  margin-top: 1.5cqw;
+
+  border: 1px solid #dedbe3;
+  border-radius: 100px;
+
+  background: #fbfafc;
+
+  color: #85858d;
+
+  font-size: 1.04cqw;
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+
+  width: 1.3cqw;
+  height: 1.3cqw;
+
+  color: #73737d;
+}
+
+/* =====================================
+   15. BRAND AND PRODUCT LISTS
+===================================== */
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.05cqw;
+
+  margin-top: 1.35cqw;
+}
+
+.productColumn .menuList {
+  gap: 0.2cqw;
+}
+
+/* =====================================
+   16. COLUMN FOOTER LABEL
+===================================== */
+
+.columnFooter {
+  display: flex;
+  align-items: center;
+
+  align-self: flex-start;
+
+  gap: 1.03cqw;
+
+  margin-top: auto;
+
+  padding-top: 1.4cqw;
+
+  font-size: 1.35cqw;
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+
+  color: var(--text-primary);
+}
+
+.columnFooter svg {
+  width: 1.5cqw;
+  height: 1.5cqw;
+}
+
+/* =====================================
+   17. BOTTOM COMPARISON SECTION
+===================================== */
+
+.comparison {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    47.6%
+    52.4%;
+
+  margin-top: 2.4cqw;
+
+  padding-top: 1.4cqw;
+
+  border-top: 1px solid #bba8d8;
+}
+
+/* =====================================
+   18. COMPARISON COLUMN
+===================================== */
+
+.comparisonItem {
+  display: flex;
+  flex-direction: column;
+
+  padding: 0 2.5cqw 0 0.7cqw;
+}
+
+.categoryComparison {
+  position: relative;
+
+  padding-inline: 5.2cqw 0.7cqw;
+}
+
+/* Short vertical divider */
+
+.categoryComparison::before {
+  content: "";
+
+  position: absolute;
+  top: 0.85cqw;
+  bottom: -0.4cqw;
+  left: 0;
+
+  width: 1px;
+
+  background: #c0accf;
+}
+
+/* =====================================
+   19. COMPARISON TEXT
+===================================== */
+
+.comparisonTitle {
+  margin: 0;
+
+  color: var(--text-primary);
+
+  font-size: 2.34cqw;
+  font-weight: 400;
+
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.comparisonDescription {
+  min-height: 3.35cqw;
+
+  margin: 0.45cqw 0 0;
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+
+  color: #33313a;
+}
+
+/* =====================================
+   20. NAVIGATION PATH PILLS
+===================================== */
+
+.navigationPath {
+  display: flex;
+  align-items: center;
+
+  gap: 1.2cqw;
+
+  margin-top: 1.48cqw;
+}
+
+.pathItem {
+  display: flex;
+  align-items: center;
+
+  gap: 1.2cqw;
+}
+
+.pathPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 7.95cqw;
+  height: 2.95cqw;
+
+  padding-inline: 2cqw;
+
+  border: 1px solid #c9b2e1;
+  border-radius: 100px;
+
+  background: linear-gradient(
+    120deg,
+    #ede4f8,
+    #e6dbf4
+  );
+
+  color: #542281;
+
+  font-size: 1.3cqw;
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.pathArrow {
+  flex-shrink: 0;
+
+  width: 1.75cqw;
+  height: 1.75cqw;
+
+  color: #65408c;
+}
+
+/* =====================================
+   21. ACCESSIBLE SCREEN READER CAPTION
+===================================== */
+
+.srOnly {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+/* =====================================
+   22. TABLET
+===================================== */
+
+@media (max-width: 1000px) {
+  .container {
+    padding: 42px 28px;
+  }
+
+  .heading {
+    font-size: clamp(40px, 5.7vw, 64px);
+  }
+
+  .headingGroup {
+    gap: 16px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+  }
+
+  .introduction {
+    width: 38%;
+
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .menuStage {
+    width: 100%;
+
+    margin-top: 34px;
+  }
+
+  .annotationsGrid {
+    height: 60px;
+  }
+
+  .annotationLabel {
+    font-size: 14px;
+  }
+
+  .annotationLine {
+    height: 60px;
+  }
+
+  .annotationDot {
+    top: 76px;
+
+    width: 8px;
+    height: 8px;
+  }
+
+  .megaMenu {
+    min-height: 290px;
+    border-radius: 20px;
+  }
+
+  .menuColumn {
+    padding: 24px 16px;
+  }
+
+  .categoryColumn {
+    padding-inline: 16px;
+  }
+
+  .columnTitle {
+    font-size: 18px;
+  }
+
+  .menuRow {
+    min-height: 38px;
+
+    padding-inline: 10px;
+
+    font-size: 15px;
+    border-radius: 9px;
+  }
+
+  .categoryList .menuRow {
+    min-height: 46px;
+  }
+
+  .chevron {
+    width: 15px;
+    height: 15px;
+  }
+
+  .searchField {
+    height: 32px;
+
+    margin-top: 17px;
+    padding-inline: 10px;
+
+    gap: 7px;
+
+    font-size: 12px;
+  }
+
+  .searchIcon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .menuList {
+    margin-top: 14px;
+  }
+
+  .columnFooter {
+    font-size: 15px;
+    gap: 10px;
+  }
+
+  .columnFooter svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .comparison {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+
+  .comparisonTitle {
+    font-size: 28px;
+  }
+
+  .comparisonDescription {
+    min-height: 60px;
+    font-size: 15px;
+
+    line-height: 1.4;
+  }
+
+  .navigationPath,
+  .pathItem {
+    gap: 9px;
+  }
+
+  .pathPill {
+    min-width: 0;
+    height: 34px;
+
+    padding-inline: 12px;
+
+    font-size: 13px;
+  }
+
+  .pathArrow {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* =====================================
+   23. MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .container {
+    padding: 36px 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 20px;
+  }
+
+  .heading {
+    font-size: clamp(38px, 9.5vw, 58px);
+    line-height: 1.06;
+  }
+
+  .headingGroup {
+    gap: 14px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+  }
+
+  .introduction {
+    width: 100%;
+
+    margin: 0;
+
+    font-size: 17px;
+  }
+
+  .menuStage {
+    width: 100%;
+
+    margin-top: 35px;
+
+    overflow-x: auto;
+    padding-bottom: 18px;
+  }
+
+  /* Preserve the three-column
+     visual on smaller screens. */
+
+  .annotationsGrid,
+  .megaMenu {
+    min-width: 690px;
+  }
+
+  .annotationLabel {
+    font-size: 13px;
+  }
+
+  .comparison {
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    margin-top: 24px;
+  }
+
+  .comparisonItem,
+  .categoryComparison {
+    padding: 0;
+  }
+
+  .categoryComparison {
+    border-top: 1px solid #c9b8e1;
+    padding-top: 25px;
+  }
+
+  .categoryComparison::before {
+    display: none;
+  }
+
+  .comparisonTitle {
+    font-size: 29px;
+  }
+
+  .comparisonDescription {
+    min-height: auto;
+
+    margin-top: 9px;
+
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .navigationPath {
+    margin-top: 20px;
+
+    gap: 7px;
+  }
+
+  .pathItem {
+    gap: 7px;
+  }
+
+  .pathPill {
+    padding-inline: 12px;
+
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .pathArrow {
+    width: 16px;
+    height: 16px;
+  }
+}

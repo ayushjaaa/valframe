@@ -10,7 +10,7 @@ import { ContactButton } from "@/components/contact";
 import { Section, SectionIntro } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Services — Valframe Web Solutions",
+  title: "Services",
   description:
     "Websites, B2B ecommerce portals, UI/UX design and branding — built simply, so your business runs smoothly online.",
 };

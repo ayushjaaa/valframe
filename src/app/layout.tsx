@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Bebas_Neue } from "next/font/google";
 import { ContactProvider } from "@/components/contact";
 import ScrollProgress from "@/components/ScrollProgress";
 import CookieConsent from "@/components/CookieConsent";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { site } from "@/site";
 import "./globals.css";
 
 const bebas = Bebas_Neue({
@@ -11,10 +13,40 @@ const bebas = Bebas_Neue({
   subsets: ["latin"],
 });
 
+const title = "Valframe Web Solutions";
+const description =
+  "Designing structured, scalable, and modern digital architectures from the ground up.";
+
 export const metadata: Metadata = {
-  title: "Valframe Web Solutions",
-  description:
-    "Designing structured, scalable, and modern digital architectures from the ground up.",
+  metadataBase: new URL(site.url),
+  title: {
+    default: title,
+    template: "%s | Valframe Web Solutions",
+  },
+  description,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: title,
+    title,
+    description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#e32828",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,6 +66,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <ScrollProgress />
         <ContactProvider>{children}</ContactProvider>
+        <WhatsAppButton />
         <CookieConsent />
       </body>
     </html>

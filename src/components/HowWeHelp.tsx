@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { Reveal } from "./motion";
 import { Section, SectionIntro } from "./ui";
 
@@ -28,6 +31,8 @@ const problems = [
 ];
 
 export default function HowWeHelp() {
+  const [open, setOpen] = useState(0);
+
   return (
     <Section id="how-we-help" label="Who We Help">
       <div className="flex flex-col gap-[60px]">
@@ -50,39 +55,74 @@ export default function HowWeHelp() {
         </div>
 
         <ul className="flex flex-col gap-4">
-          {problems.map((p, i) => (
-            <Reveal as="li" key={p.tag} delay={i * 100}>
-              <div className="group grid grid-cols-1 items-center gap-6 rounded-[20px] bg-white p-6 transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-brand hover:text-white md:p-[30px] lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] lg:gap-10">
-                <div className="flex flex-col gap-3">
-                  <span className="text-[14px] leading-none font-medium tracking-wide text-black/40 uppercase transition-colors duration-500 group-hover:text-white/60">
-                    The problem
-                  </span>
-                  <p className="text-[20px] leading-[1.3] text-black/60 transition-colors duration-500 group-hover:text-white/80 md:text-[24px]">
-                    “{p.problem}”
-                  </p>
-                </div>
-
-                <span
-                  aria-hidden
-                  className="flex size-14 items-center justify-center rounded-full border border-black/15 transition-[background-color,border-color,transform] duration-500 group-hover:border-white group-hover:bg-white max-lg:rotate-90 lg:group-hover:translate-x-1"
+          {problems.map((p, i) => {
+            const isOpen = open === i;
+            return (
+              <Reveal as="li" key={p.tag} delay={i * 100}>
+                <div
+                  className={`overflow-hidden rounded-[20px] transition-colors duration-500 ${
+                    isOpen ? "bg-brand text-white" : "bg-white text-black"
+                  }`}
                 >
-                  <svg viewBox="0 0 24 24" className="size-6 stroke-brand" fill="none" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`problem-${i}`}
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    className="flex w-full items-center justify-between gap-6 p-6 text-left md:p-[30px]"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <span
+                        className={`text-[14px] leading-none font-medium tracking-wide uppercase transition-colors duration-500 ${
+                          isOpen ? "text-white/60" : "text-black/40"
+                        }`}
+                      >
+                        The problem
+                      </span>
+                      <p
+                        className={`text-[20px] leading-[1.3] transition-colors duration-500 md:text-[24px] ${
+                          isOpen ? "text-white" : "text-black/70"
+                        }`}
+                      >
+                        “{p.problem}”
+                      </p>
+                    </div>
 
-                <div className="flex flex-col gap-3">
-                  <span className="flex items-center gap-3 text-[14px] leading-none font-medium tracking-wide uppercase">
-                    <span className="text-brand transition-colors duration-500 group-hover:text-white">What we do</span>
-                    <span className="rounded-[30px] border border-black/15 px-3 py-1.5 text-[12px] transition-colors duration-500 group-hover:border-white/50">
-                      {p.tag}
+                    <span
+                      aria-hidden
+                      className={`relative flex size-10 shrink-0 items-center justify-center rounded-full border transition-transform duration-500 ${
+                        isOpen ? "rotate-45 border-white" : "border-black/20"
+                      }`}
+                    >
+                      <span className="absolute h-px w-4 bg-current" />
+                      <span className="absolute h-4 w-px bg-current" />
                     </span>
-                  </span>
-                  <p className="text-[20px] leading-[1.3] font-medium md:text-[24px]">{p.outcome}</p>
+                  </button>
+
+                  <div
+                    id={`problem-${i}`}
+                    className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="flex flex-col gap-3 px-6 pb-6 md:px-[30px] md:pb-[30px]">
+                        <span className="flex items-center gap-3 text-[14px] leading-none font-medium tracking-wide uppercase">
+                          <span className="text-white/70">What we do</span>
+                          <span className="rounded-[30px] border border-white/40 px-3 py-1.5 text-[12px]">
+                            {p.tag}
+                          </span>
+                        </span>
+                        <p className="max-w-[760px] text-[20px] leading-[1.3] font-medium text-white md:text-[24px]">
+                          {p.outcome}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </Reveal>
+            );
+          })}
         </ul>
       </div>
     </Section>

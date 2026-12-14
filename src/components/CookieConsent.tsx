@@ -1,6 +1,7 @@
 "use client";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { getConsent, resetConsent, setConsent, subscribeConsent } from "@/lib/consent";
 import { GA_ID } from "@/lib/track";
@@ -23,6 +24,11 @@ export default function CookieConsent() {
     >
       <p className="text-[15px] leading-[1.4] text-white/85">
         We’d like to use analytics cookies to see how people use this site. They’re only set if you accept.
+        See our{" "}
+        <Link href="/privacy" className="underline underline-offset-2">
+          Privacy Policy
+        </Link>
+        .
       </p>
       {/* equal buttons: declining must be as easy as accepting (UK ICO guidance) */}
       <div className="flex gap-3">

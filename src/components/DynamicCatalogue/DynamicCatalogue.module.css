@@ -1,0 +1,1179 @@
+/* =====================================
+   01. SECTION DESIGN TOKENS
+===================================== */
+
+.section {
+  --background: #151519;
+  --panel-background: #fdfdfd;
+
+  --text-primary: #151519;
+  --text-secondary: #68686d;
+  --text-muted: #909096;
+
+  --purple: #733dab;
+  --lavender: #b9a0df;
+  --lavender-light: #f0eafa;
+
+  --border: #dedee2;
+
+  position: relative;
+
+  width: 100%;
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  background: radial-gradient(
+    ellipse at 40% 50%,
+    #19191e 0%,
+    #141417 100%
+  );
+
+  font-family: "Inter", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   02. PARENT CONTAINER
+
+   Reference: 1536 × 1024px
+   Horizontal padding: 84px
+===================================== */
+
+.container {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  padding:
+    2.2cqw
+    5.47cqw
+    2.6cqw;
+}
+
+/* =====================================
+   03. HEADER LAYOUT
+===================================== */
+
+.header {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    48.8%
+    51.2%;
+
+  align-items: center;
+}
+
+.bigNumber {
+  position: absolute;
+  top: -3cqw;
+  right: 0;
+
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  color: #ffffff;
+  opacity: 0.06;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3cqw;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+
+  font-size: clamp(0.7rem, 0.85cqw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  color: var(--lavender);
+
+  padding: 0.45em 1em;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* =====================================
+   04. MAIN EDITORIAL HEADING
+===================================== */
+
+.heading {
+  display: flex;
+  flex-direction: column;
+
+  margin: 0;
+
+  color: #f5f5f7;
+
+  font-size: 5.73cqw;
+  font-weight: 300;
+
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+}
+
+.heading > span {
+  display: block;
+}
+
+.headingAccent {
+  color: #a1a1a6;
+}
+
+/* =====================================
+   05. HEADER DESCRIPTION
+
+   Lavender vertical accent
+===================================== */
+
+.introduction {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  padding-left: 2.21cqw;
+}
+
+.introduction::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 2px;
+
+  background: #b59cda;
+}
+
+.introduction p {
+  max-width: 100%;
+
+  margin: 0;
+
+  color: #d1d1d7;
+
+  font-size: 1.82cqw;
+  font-weight: 300;
+
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+}
+
+/* =====================================
+   06. THREE-COLUMN PANEL GRID
+===================================== */
+
+.panelsGrid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  align-items: stretch;
+
+  gap: 2.4cqw;
+
+  margin-top: 2cqw;
+}
+
+/* =====================================
+   07. PANEL GROUP
+===================================== */
+
+.panelGroup {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+
+  gap: 1.56cqw;
+}
+
+/* =====================================
+   08. NUMBERED PANEL TITLE
+===================================== */
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+
+  gap: 0.65cqw;
+
+  margin: 0;
+
+  padding-left: 0.78cqw;
+
+  color: #f6f6fa;
+
+  font-size: 1.76cqw;
+  font-weight: 300;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.panelNumber {
+  color: #c0a5e5;
+
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* =====================================
+   09. WHITE INTERFACE PANEL
+
+   Reference height: 538px
+===================================== */
+
+.panel {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 24cqw;
+
+  flex: 1;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(222, 222, 226, 0.65);
+  border-radius: 1.17cqw;
+
+  background: var(--panel-background);
+
+  color: var(--text-primary);
+}
+
+/* =====================================
+   10. TAXONOMY PANEL INNER PADDING
+===================================== */
+
+.taxonomyPanel {
+  padding:
+    1.76cqw
+    1.45cqw
+    2.3cqw;
+}
+
+.panelEyebrow {
+  display: block;
+
+  padding-left: 0.58cqw;
+
+  color: #85858b;
+
+  font-size: 1.3cqw;
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  letter-spacing: 0.025em;
+
+  text-transform: uppercase;
+}
+
+/* =====================================
+   11. CATEGORY TREE
+===================================== */
+
+.categoryTree {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.12cqw;
+
+  margin-top: 1.2cqw;
+}
+
+/* =====================================
+   12. REUSABLE CATEGORY ROW
+===================================== */
+
+.categoryRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 0.65cqw;
+
+  min-height: 3.75cqw;
+
+  padding-inline: 0.98cqw;
+
+  border-radius: 100px;
+
+  color: var(--text-secondary);
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.strongRow {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.activeRow {
+  color: var(--purple);
+
+  background: linear-gradient(
+    110deg,
+    #f1ecfa,
+    #eee7f7
+  );
+
+  font-weight: 500;
+}
+
+/* =====================================
+   13. CHEVRON ICON
+===================================== */
+
+.chevron {
+  flex-shrink: 0;
+
+  width: 1.23cqw;
+  height: 1.23cqw;
+
+  color: #737379;
+}
+
+.activeRow .chevron {
+  color: #70409d;
+}
+
+/* =====================================
+   14. FIRST-LEVEL NESTING
+
+   Vertical hierarchy line
+===================================== */
+
+.treeBranch {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.35cqw;
+
+  margin-top: 0.35cqw;
+  margin-left: 1.18cqw;
+
+  padding-left: 0.78cqw;
+
+  border-left: 1px solid #d9d9de;
+}
+
+.treeBranch > .categoryRow {
+  min-height: 3.1cqw;
+}
+
+/* =====================================
+   15. SECOND-LEVEL NESTING
+===================================== */
+
+.productGroups {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  margin:
+    0.25cqw
+    0
+    0.4cqw
+    1.43cqw;
+
+  padding-left: 0.78cqw;
+
+  border-left: 1px solid #d9d9de;
+}
+
+.productGroups .categoryRow {
+  min-height: 2.85cqw;
+
+  padding-inline: 1cqw;
+
+  font-size: 1.3cqw;
+  font-weight: 400;
+}
+
+.productGroups .activeRow {
+  font-weight: 500;
+}
+
+/* =====================================
+   16. SHARED CONTROLS PANEL
+===================================== */
+
+.controlsPanel {
+  padding:
+    3.25cqw
+    1.88cqw
+    2.5cqw;
+}
+
+/* =====================================
+   17. SEARCH FIELD ILLUSTRATION
+===================================== */
+
+.searchField {
+  display: flex;
+  align-items: center;
+
+  gap: 1.3cqw;
+
+  width: 100%;
+  height: 3.45cqw;
+
+  padding-inline: 1.25cqw;
+
+  border: 1px solid #d7d7db;
+  border-radius: 100px;
+
+  background: linear-gradient(
+    120deg,
+    #f8f8f9,
+    #f3f3f5
+  );
+
+  color: #737379;
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  letter-spacing: -0.035em;
+}
+
+.searchIcon {
+  flex-shrink: 0;
+
+  width: 1.82cqw;
+  height: 1.82cqw;
+
+  color: #737379;
+}
+
+/* =====================================
+   18. CONTROL SEPARATOR
+===================================== */
+
+.controlDivider {
+  width: 100%;
+  height: 1px;
+
+  flex-shrink: 0;
+
+  background: #dedee2;
+
+  margin-block: 1.7cqw;
+}
+
+.searchField + .controlDivider {
+  margin-top: 2.2cqw;
+  margin-bottom: 0.7cqw;
+
+  background: #ebebed;
+}
+
+/* =====================================
+   19. CONTROL HEADINGS
+===================================== */
+
+.controlHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  min-height: 2.75cqw;
+
+  color: #151519;
+
+  font-size: 1.43cqw;
+  font-weight: 500;
+
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* =====================================
+   20. PRICE SECTION
+===================================== */
+
+.priceSection {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+}
+
+/* Range labels */
+
+.rangeLabels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-top: 1.18cqw;
+
+  color: #737379;
+
+  font-size: 1.3cqw;
+  font-weight: 400;
+
+  line-height: 1.3;
+}
+
+/* =====================================
+   21. RANGE SLIDER GRAPHIC
+===================================== */
+
+.rangeSlider {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  height: 2.1cqw;
+
+  margin-top: 1.18cqw;
+
+  padding-inline: 0.95cqw;
+}
+
+.rangeTrack {
+  width: 100%;
+  height: 0.4cqw;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    90deg,
+    #7944b3,
+    #8d51c4
+  );
+}
+
+/* Circular endpoints */
+
+.rangeHandle {
+  position: absolute;
+  top: 50%;
+
+  width: 1.7cqw;
+  height: 1.7cqw;
+
+  transform: translateY(-50%);
+
+  border-radius: 50%;
+
+  background: #7a40b2;
+}
+
+.leftHandle {
+  left: 0.2cqw;
+}
+
+.rightHandle {
+  right: 0.2cqw;
+}
+
+/* =====================================
+   22. MINIMUM & MAXIMUM VALUES
+===================================== */
+
+.rangeInputs {
+  display: flex;
+  align-items: center;
+
+  gap: 0.91cqw;
+
+  margin-top: 1.3cqw;
+}
+
+.rangeInput {
+  display: flex;
+  align-items: center;
+
+  flex: 1;
+  min-width: 0;
+
+  height: 3.06cqw;
+
+  padding-inline: 1.35cqw;
+
+  border: 1px solid #d3d3d7;
+  border-radius: 100px;
+
+  background: #f5f5f6;
+
+  color: #151519;
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  line-height: 1;
+}
+
+.rangeSeparator {
+  color: #737379;
+
+  font-size: 1.3cqw;
+  font-weight: 400;
+}
+
+/* =====================================
+   23. CONFIGURABLE ATTRIBUTES PANEL
+===================================== */
+
+.attributesPanel {
+  gap: 2.05cqw;
+
+  padding:
+    2.15cqw
+    1.55cqw
+    2.1cqw;
+}
+
+.attributeGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================
+   24. CATEGORY HEADING PILL
+===================================== */
+
+.attributeHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  height: 3.52cqw;
+
+  padding-inline: 1.25cqw;
+
+  border-radius: 100px;
+
+  background: linear-gradient(
+    110deg,
+    #f1ecfa,
+    #eae3f5
+  );
+
+  color: var(--purple);
+
+  font-size: 1.43cqw;
+  font-weight: 500;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.attributeHeading .chevron {
+  color: var(--purple);
+}
+
+/* =====================================
+   25. CATEGORY-SPECIFIC ATTRIBUTES
+===================================== */
+
+.attributeList {
+  display: flex;
+  flex-direction: column;
+
+  padding-inline: 1.55cqw 1.05cqw;
+}
+
+.attributeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-height: 3.55cqw;
+
+  gap: 12px;
+
+  color: #66666d;
+
+  font-size: 1.43cqw;
+  font-weight: 400;
+
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.attributeRow:not(:last-child) {
+  border-bottom: 1px solid #dedee2;
+}
+
+/* =====================================
+   26. FLOATING ADMIN ANNOTATION
+===================================== */
+
+.annotation {
+  position: absolute;
+
+  top: -4.85cqw;
+  right: 0.8cqw;
+
+  display: flex;
+  align-items: center;
+
+  z-index: 3;
+
+  color: #d2b6ef;
+}
+
+.annotationLabel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 2.95cqw;
+
+  padding-inline: 1.75cqw;
+
+  border: 1.5px solid #ceb2ef;
+  border-radius: 100px;
+
+  background: #17171b;
+
+  font-size: 1.3cqw;
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  white-space: nowrap;
+}
+
+/* Curved annotation line */
+
+.annotationConnector {
+  position: absolute;
+
+  top: 1.42cqw;
+  left: calc(100% - 1px);
+
+  width: 3.3cqw;
+  height: 10.65cqw;
+
+  overflow: visible;
+}
+
+/* =====================================
+   27. BOTTOM EDITORIAL CAPTION
+===================================== */
+
+.footer {
+  display: flex;
+  align-items: center;
+
+  gap: 1.7cqw;
+
+  margin-top: 3.4cqw;
+  padding-left: 0.3cqw;
+}
+
+.footerLine {
+  flex-shrink: 0;
+
+  width: 2px;
+  height: 2.35cqw;
+
+  background: #c4a9e7;
+}
+
+.footerText {
+  margin: 0;
+
+  color: #d8d8df;
+
+  font-size: 1.56cqw;
+  font-weight: 300;
+
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+/* =====================================
+   28. TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1050px) {
+  .container {
+    padding: 48px 28px;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+
+    gap: 26px;
+  }
+
+  .heading {
+    font-size: clamp(48px, 7vw, 72px);
+  }
+
+  .introduction {
+    padding-left: 18px;
+  }
+
+  .introduction p {
+    max-width: 680px;
+
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .panelsGrid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 28px 18px;
+
+    margin-top: 40px;
+  }
+
+  .panelGroup {
+    gap: 18px;
+  }
+
+  .panelTitle {
+    padding: 0;
+
+    gap: 8px;
+
+    font-size: 21px;
+  }
+
+  .panel {
+    min-height: 430px;
+    border-radius: 18px;
+  }
+
+  .taxonomyPanel,
+  .controlsPanel,
+  .attributesPanel {
+    padding: 25px 20px;
+  }
+
+  .panelEyebrow {
+    padding-left: 6px;
+    font-size: 14px;
+  }
+
+  .categoryTree {
+    margin-top: 14px;
+    gap: 2px;
+  }
+
+  .categoryRow {
+    min-height: 46px;
+
+    padding-inline: 12px;
+
+    font-size: 17px;
+  }
+
+  .chevron {
+    width: 16px;
+    height: 16px;
+  }
+
+  .treeBranch {
+    gap: 4px;
+
+    margin-top: 4px;
+    margin-left: 14px;
+
+    padding-left: 10px;
+  }
+
+  .treeBranch > .categoryRow {
+    min-height: 41px;
+  }
+
+  .productGroups {
+    margin-left: 12px;
+    padding-left: 8px;
+  }
+
+  .productGroups .categoryRow {
+    min-height: 37px;
+
+    padding-inline: 10px;
+
+    font-size: 15px;
+  }
+
+  .searchField {
+    height: 43px;
+
+    padding-inline: 15px;
+
+    gap: 12px;
+
+    font-size: 17px;
+  }
+
+  .searchIcon {
+    width: 22px;
+    height: 22px;
+  }
+
+  .controlDivider {
+    margin-block: 22px;
+  }
+
+  .searchField + .controlDivider {
+    margin-top: 26px;
+    margin-bottom: 10px;
+  }
+
+  .controlHeading {
+    min-height: 34px;
+    font-size: 18px;
+  }
+
+  .rangeLabels {
+    margin-top: 16px;
+    font-size: 16px;
+  }
+
+  .rangeSlider {
+    height: 32px;
+
+    padding-inline: 12px;
+
+    margin-top: 12px;
+  }
+
+  .rangeTrack {
+    height: 5px;
+  }
+
+  .rangeHandle {
+    width: 22px;
+    height: 22px;
+  }
+
+  .leftHandle {
+    left: 0;
+  }
+
+  .rightHandle {
+    right: 0;
+  }
+
+  .rangeInputs {
+    gap: 10px;
+
+    margin-top: 18px;
+  }
+
+  .rangeInput {
+    height: 40px;
+
+    padding-inline: 16px;
+
+    font-size: 16px;
+  }
+
+  .rangeSeparator {
+    font-size: 15px;
+  }
+
+  .attributesGroup {
+    grid-column: 1 / -1;
+  }
+
+  .attributesPanel {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+    min-height: auto;
+  }
+
+  .attributeHeading {
+    height: 44px;
+
+    padding-inline: 15px;
+
+    font-size: 17px;
+  }
+
+  .attributeList {
+    padding-inline: 15px;
+  }
+
+  .attributeRow {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .annotation {
+    top: -9px;
+    right: 0;
+  }
+
+  .annotationLabel {
+    height: 31px;
+
+    padding-inline: 14px;
+
+    font-size: 12px;
+  }
+
+  .annotationConnector {
+    display: none;
+  }
+
+  .footer {
+    margin-top: 32px;
+    gap: 18px;
+  }
+
+  .footerLine {
+    height: 42px;
+  }
+
+  .footerText {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+}
+
+/* =====================================
+   29. MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 650px) {
+  .container {
+    padding: 42px 20px;
+  }
+
+  .heading {
+    font-size: clamp(40px, 10vw, 58px);
+    line-height: 1.05;
+  }
+
+  .header {
+    gap: 24px;
+  }
+
+  .introduction p {
+    font-size: 16px;
+  }
+
+  .panelsGrid {
+    grid-template-columns: 1fr;
+
+    gap: 32px;
+
+    margin-top: 34px;
+  }
+
+  .panelTitle {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .panel {
+    min-height: auto;
+
+    border-radius: 18px;
+  }
+
+  .taxonomyPanel,
+  .controlsPanel,
+  .attributesPanel {
+    padding: 24px 20px;
+  }
+
+  .controlsPanel {
+    padding-bottom: 36px;
+  }
+
+  .attributesGroup {
+    grid-column: auto;
+  }
+
+  .attributesPanel {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+  }
+
+  .annotation {
+    position: relative;
+
+    inset: auto;
+
+    align-self: flex-start;
+  }
+
+  .annotationLabel {
+    height: 32px;
+    font-size: 12px;
+  }
+
+  .footer {
+    align-items: flex-start;
+
+    margin-top: 30px;
+
+    gap: 14px;
+  }
+
+  .footerLine {
+    height: 50px;
+  }
+
+  .footerText {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}

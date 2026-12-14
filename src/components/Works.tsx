@@ -7,9 +7,9 @@ import DesignTour, { type FocusPoint } from "./DesignTour";
 import { Reveal } from "./motion";
 import { Section, SectionIntro } from "./ui";
 
-type Category = "UI/UX Design" | "Branding" | "Ecommerce";
+type Category = "UI/UX Design" | "Ecommerce";
 
-const categories: Category[] = ["UI/UX Design", "Branding", "Ecommerce"];
+const categories: Category[] = ["UI/UX Design", "Ecommerce"];
 
 type WorkItem = {
   title: string;
@@ -23,8 +23,6 @@ type WorkItem = {
   tourImage?: string;
 };
 
-// TODO: swap `image` for real screenshots as they're ready, and replace the
-// "UI/UX Design — Project N" placeholders with real project titles.
 const works: WorkItem[] = [
   {
     title: "B2B Ecommerce Portal — Gemini Distribution",
@@ -32,12 +30,6 @@ const works: WorkItem[] = [
     copy: "A headless Shopify wholesale ordering portal for a vape wholesaler, with region pricing and a full admin dashboard.",
     image: "/img/work/gemini-hero.webp",
     href: "/works/gemini",
-  },
-  {
-    title: "Branding & Visual Identity",
-    category: "Branding",
-    copy: "Logos, color systems and brand guidelines that give a business a consistent look everywhere it shows up.",
-    image: "/img/work-1.webp",
   },
   {
     title: "UI/UX Design — Fashion Storefront Concept",
@@ -82,6 +74,7 @@ const works: WorkItem[] = [
     copy: "Same layout, re-themed in a calmer green palette — a quick look at how the design adapts to a different brand mood.",
     image: "/img/work/education-green-hero.webp",
     tourImage: "/img/work/education-green-full.webp",
+    href: "/case-study",
     tour: [
       { y: 0, label: "Hero — Play, Learn & Thrive" },
       { y: 13, label: "Learn Through Play" },
@@ -93,36 +86,6 @@ const works: WorkItem[] = [
       { y: 75, label: "Trusted By Parents, Loved By Kids" },
       { y: 85, label: "The Joy of Learning — footer" },
     ],
-  },
-  {
-    title: "UI/UX Design — Project 4",
-    category: "UI/UX Design",
-    copy: "Interfaces designed for clarity and conversion, from wireframes to polished, ready-to-build screens.",
-    image: "/img/work-3.webp",
-  },
-  {
-    title: "UI/UX Design — Project 5",
-    category: "UI/UX Design",
-    copy: "Interfaces designed for clarity and conversion, from wireframes to polished, ready-to-build screens.",
-    image: "/img/work-2.webp",
-  },
-  {
-    title: "UI/UX Design — Project 6",
-    category: "UI/UX Design",
-    copy: "Interfaces designed for clarity and conversion, from wireframes to polished, ready-to-build screens.",
-    image: "/img/work-1.webp",
-  },
-  {
-    title: "UI/UX Design — Project 7",
-    category: "UI/UX Design",
-    copy: "Interfaces designed for clarity and conversion, from wireframes to polished, ready-to-build screens.",
-    image: "/img/work-3.webp",
-  },
-  {
-    title: "UI/UX Design — Project 8",
-    category: "UI/UX Design",
-    copy: "Interfaces designed for clarity and conversion, from wireframes to polished, ready-to-build screens.",
-    image: "/img/work-2.webp",
   },
 ];
 

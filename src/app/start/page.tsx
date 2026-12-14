@@ -21,7 +21,7 @@ import { site } from "@/site";
  */
 
 export const metadata: Metadata = {
-  title: "Wholesale Ordering Portal for Vape Distributors | Valframe",
+  title: "Wholesale Ordering Portal for Vape Distributors",
   description:
     "A private Shopify ordering portal where approved retailers pick their flavours and place wholesale orders any time. Book a free 15-minute demo.",
 };
@@ -243,10 +243,10 @@ function Pricing() {
         <SectionIntro copyClass="normal-case!" title="What it costs." titleClass="lg:w-[600px]" copy="One build fee, then a monthly fee for support." />
         <Reveal className="grid grid-cols-1 overflow-hidden rounded-[20px] md:grid-cols-2">
           <div className="flex flex-col gap-4 bg-white p-6 md:p-10">
-            <p className="text-[15px] font-medium tracking-wide text-black/50 uppercase">Portal build</p>
+            <p className="text-[15px] font-medium tracking-wide text-black/50 uppercase">Flat portal build</p>
             <p className="flex items-baseline gap-2">
               <span className="font-display text-[72px] leading-none md:text-[96px]">$2,000</span>
-              <span className="text-[17px] text-black/60">one-time</span>
+              <span className="text-[17px] text-black/60">USD · one-time</span>
             </p>
             <p className="text-[16px] leading-[1.4] text-black/60 md:text-[17px]">
               Your wholesale portal on Shopify. We add your products, flavours and regional prices, and set up retailer approvals.

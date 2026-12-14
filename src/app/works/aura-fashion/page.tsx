@@ -7,7 +7,7 @@ import { Reveal, TextReveal } from "@/components/motion";
 import Nav from "@/components/Nav";
 
 export const metadata: Metadata = {
-  title: "AURA — Fashion Storefront Concept | Valframe",
+  title: "AURA — Fashion Storefront Concept",
   description: "A full Figma-to-code build of a fashion e-commerce concept, demonstrating how Valframe turns a design file into a real, working page.",
 };
 

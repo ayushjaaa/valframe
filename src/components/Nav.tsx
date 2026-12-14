@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { useContact } from "./contact";
 import { ArrowButton } from "./ui";
+import { site } from "@/site";
 
 const links = [
   { label: "Services", href: "/services" },
@@ -85,6 +86,12 @@ export default function Nav() {
     };
   }, [menuOpen]);
 
+  // lets fixed page widgets (e.g. the WhatsApp bubble) hide themselves while the full-screen menu covers them
+  useEffect(() => {
+    document.body.classList.toggle("nav-menu-open", menuOpen);
+    return () => document.body.classList.remove("nav-menu-open");
+  }, [menuOpen]);
+
   const startProject = () => {
     setMenuOpen(false);
     openContact();
@@ -99,11 +106,12 @@ export default function Nav() {
       >
         <nav aria-label="Main" className="relative flex items-center justify-center rounded-b-[18px] bg-black p-2.5">
           <div className="flex items-center justify-center gap-5 sm:gap-20">
-            <Link
-              href="/"
-              className="font-display text-[24px] leading-[1.2] whitespace-nowrap text-white uppercase"
-            >
-              Valframe
+            <Link href="/" className="flex shrink-0 items-center">
+              <img
+                src="/img/valframe-logo.svg"
+                alt="Valframe"
+                className="h-[22px] w-auto"
+              />
             </Link>
             <ul className="hidden items-center justify-end gap-2 text-[14px] font-light whitespace-nowrap text-white/70 sm:flex">
               {links.map((l) => {
@@ -171,7 +179,13 @@ export default function Nav() {
                 );
               })}
             </ul>
-            <ArrowButton onClick={openContact} className="max-sm:hidden">
+            <ArrowButton
+              href={site.bookingUrl || undefined}
+              target={site.bookingUrl ? "_blank" : undefined}
+              rel={site.bookingUrl ? "noopener noreferrer" : undefined}
+              onClick={site.bookingUrl ? undefined : openContact}
+              className="max-sm:hidden"
+            >
               Get Started
             </ArrowButton>
             <button

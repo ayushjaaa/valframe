@@ -2,6 +2,7 @@
 
 @theme inline {
   --color-brand: #e32828;
+  --color-brand-2: #e32828;
   --color-page: #fafafa;
   --color-hero: #e3e0db;
   --font-display: var(--font-bebas), "Bebas Neue", Impact, sans-serif;
@@ -11,12 +12,20 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
   background: var(--color-page);
   color: #000;
   font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Hide fixed page widgets (e.g. the WhatsApp bubble) while the full-screen mobile nav covers them. */
+body.nav-menu-open .whatsapp-fab {
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* ---------- motion ---------- */
@@ -38,6 +47,17 @@ body {
 .js .rv-right { opacity: 0; transform: translateX(56px); }
 .js .rv-zoom { opacity: 0; transform: scale(0.92); }
 .js .rv-line { transform: scaleX(0); transform-origin: left; }
+.js .rv-blur {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(16px);
+  transition:
+    opacity 0.9s var(--ease-out),
+    transform 0.9s var(--ease-out),
+    filter 0.9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js .rv-blur.in { filter: blur(0); }
 /* image wipe: the frame slides up while the picture counter-slides,
    so it looks like a curtain lifting (transforms only; clip-path on the
    target stops IntersectionObserver from ever firing in Chrome) */

@@ -15,7 +15,7 @@ import OurProgram from "./OurProgram";
 const kiddosSans = Plus_Jakarta_Sans({ weight: ["600", "800"], subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Case Study — Valframe Web Solutions",
+  title: "Case Study",
   description: "Websites and digital experiences designed and built to bring businesses more clients — the price, the process, and the work.",
 };
 

@@ -3,7 +3,11 @@ import { Reveal, TextReveal } from "./motion";
 import { ContactButton } from "./contact";
 import { Section } from "./ui";
 
-const team = ["/img/about-avatar-1.webp", "/img/about-avatar-2.webp", "/img/about-avatar-3.webp"];
+const team = [
+  { src: "/img/clients/gemini-icon.png", alt: "Gemini Distribution", kind: "logo" as const },
+  { src: "/img/clients/remidio.png", alt: "Remidio", kind: "logo" as const },
+  { text: "Phimo", kind: "text" as const },
+];
 
 export default function About() {
   return (
@@ -37,13 +41,13 @@ export default function About() {
               <p className="text-[26px] font-medium md:text-[34px]">
                 Every portal we build is shaped around how your wholesalers and e-commerce buyers actually order.
               </p>
-              <p className="text-[18px] text-black/60 md:text-[20px]">
+              <p className="text-[18px] text-black/50 md:text-[20px]">
                 No generic templates — every build fits your product catalogue, pricing rules,
                 and workflow from day one.
               </p>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-6">
-              <div className="flex w-[222px] flex-col gap-3.5">
+            <div className="flex flex-wrap items-center justify-center gap-6 text-center lg:justify-between lg:text-left">
+              <div className="flex w-[222px] flex-col items-center gap-3.5 lg:items-start">
                 <div className="flex items-center">
                   {[0, 1, 2, 3].map((i) => (
                     <img loading="lazy" decoding="async" key={i} alt="" src="/img/star.svg" width={24} height={24} className="block size-6" />
@@ -55,15 +59,17 @@ export default function About() {
                 </p>
               </div>
               <div className="flex items-center">
-                {team.map((src, i) => (
-                  <img loading="lazy" decoding="async"
-                    key={src}
-                    alt=""
-                    src={src}
-                    width={80}
-                    height={80}
-                    className={`block size-[80px] max-w-none shrink-0 transition-transform duration-300 hover:-translate-y-2 ${i < 2 ? "-mr-4" : ""}`}
-                  />
+                {team.map((a, i) => (
+                  <div
+                    key={"src" in a ? a.src : a.text}
+                    className={`flex size-[80px] shrink-0 items-center justify-center overflow-hidden rounded-full border-[3px] border-white bg-white shadow-[0_2px_8px_rgba(0,0,0,0.12)] transition-transform duration-300 hover:-translate-y-2 ${a.kind === "logo" ? "p-2.5" : ""} ${i < 2 ? "-mr-4" : ""}`}
+                  >
+                    {a.kind === "logo" ? (
+                      <img loading="lazy" decoding="async" alt={a.alt} src={a.src} className="block max-h-full max-w-full object-contain" />
+                    ) : (
+                      <span className="font-display text-[22px] text-brand">{a.text}</span>
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
@@ -82,7 +88,7 @@ export default function About() {
               <div className="flex items-start justify-between">
                 <div className="flex flex-col gap-2.5 leading-[1.2] whitespace-nowrap">
                   <p className="text-[60px] font-bold text-white uppercase">
-                    $2,000
+                    $2,000 <span className="text-[24px] align-top text-white/70">USD</span>
                   </p>
                   <p className="text-[16px] text-white/80 capitalize">flat portal build</p>
                 </div>

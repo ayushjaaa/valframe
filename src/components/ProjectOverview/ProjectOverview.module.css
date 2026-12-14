@@ -1,0 +1,443 @@
+/* =====================================
+   01. SECTION & DESIGN TOKENS
+===================================== */
+
+.section {
+  --text-primary: #090909;
+  --text-secondary: #898795;
+  --border-color: #d9d7df;
+  --background: #f2f1f5;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  background: linear-gradient(115deg, #f2f2f5 0%, #f1f0f5 55%, #eeedf4 100%);
+
+  font-family: "Inter", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   02. MAIN CANVAS
+
+   Reference: 1536 x 1024px
+   Horizontal padding: 70px
+===================================== */
+
+.container {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 48cqw;
+
+  padding: 3.385cqw 4.557cqw 2.604cqw;
+}
+
+/* =====================================
+   03. SMALL SECTION LABEL
+===================================== */
+
+.sectionLabel {
+  display: flex;
+  align-items: center;
+
+  gap: 0.39cqw;
+
+  font-size: 1.237cqw;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+
+  color: var(--text-primary);
+}
+
+/* =====================================
+   04. INTRODUCTION
+===================================== */
+
+.introduction {
+  position: relative;
+
+  padding-top: 4.948cqw;
+
+  z-index: 2;
+}
+
+.heading {
+  margin: 0;
+
+  font-size: 3.6458cqw;
+  font-weight: 300;
+  line-height: 1.17;
+
+  letter-spacing: -0.047em;
+
+  color: var(--text-primary);
+}
+
+.heading strong {
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+/* =====================================
+   05. BOTTOM LAYOUT
+
+   Left: Truck artwork
+   Right: Project information
+===================================== */
+
+.bottomLayout {
+  position: relative;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  flex: 1;
+
+  gap: 3.9cqw;
+  padding-top: 4.8cqw;
+}
+
+/* =====================================
+   06. TRUCK ARTWORK
+===================================== */
+
+.truckWrapper {
+  position: relative;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  width: 57%;
+  flex-shrink: 0;
+
+  height: 33.2cqw;
+
+  overflow: hidden;
+  border-radius: 1.3cqw;
+}
+
+.truckImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+/* =====================================
+   07. PROJECT INFORMATION
+===================================== */
+
+.projectInformation {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 36.3%;
+
+  min-height: 20cqw;
+
+  padding-bottom: 3.4cqw;
+
+  z-index: 2;
+}
+
+/* =====================================
+   08. TECHNOLOGY BADGES
+===================================== */
+
+.badges {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  gap: 0.586cqw;
+
+  width: 100%;
+}
+
+.darkBadge,
+.purpleBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 3.255cqw;
+
+  padding-inline: 1.69cqw;
+
+  border-radius: 100px;
+
+  font-size: 1.17cqw;
+  font-weight: 500;
+  line-height: 1;
+
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+/* Charcoal badge */
+
+.darkBadge {
+  background: linear-gradient(135deg, #1e1e23, #2d2c33);
+
+  color: #ffffff;
+}
+
+/* Gemini lavender badge */
+
+.purpleBadge {
+  background: linear-gradient(110deg, #d2b7ef 0%, #c8a8eb 50%, #d0b2ee 100%);
+
+  color: #090909;
+}
+
+/* =====================================
+   09. PROJECT INFORMATION TABLE
+===================================== */
+
+.details {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  padding: 0;
+  margin: 6.9cqw 0 0;
+}
+
+.detailRow {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr) 1.2cqw auto;
+
+  align-items: center;
+
+  column-gap: 1.05cqw;
+
+  min-height: 3.25cqw;
+
+  padding-block: 0.85cqw;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* No border after final row */
+
+.detailRow:last-child {
+  border-bottom: none;
+}
+
+/* =====================================
+   10. METADATA TYPOGRAPHY
+===================================== */
+
+.detailLabel {
+  margin: 0;
+
+  font-size: 1.17cqw;
+  font-weight: 400;
+  line-height: 1.25;
+
+  letter-spacing: -0.035em;
+
+  color: var(--text-secondary);
+}
+
+.separator {
+  display: block;
+
+  font-size: 1.43cqw;
+  font-weight: 600;
+  line-height: 1;
+
+  text-align: center;
+
+  color: var(--text-primary);
+}
+
+.detailValue {
+  margin: 0;
+
+  font-size: 1.237cqw;
+  font-weight: 500;
+  line-height: 1.25;
+
+  letter-spacing: -0.045em;
+
+  text-align: right;
+  white-space: nowrap;
+
+  color: var(--text-primary);
+}
+
+/* =====================================
+   11. TABLET
+===================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .detailRow {
+    border-bottom-width: 0.5px;
+  }
+
+  .projectInformation {
+    padding-bottom: 3cqw;
+  }
+}
+
+/* =====================================
+   12. MOBILE RESPONSIVE LAYOUT
+===================================== */
+
+@media (max-width: 767px) {
+  .container {
+    min-height: auto;
+
+    padding: 30px 22px 40px;
+
+    gap: 0;
+  }
+
+  .sectionLabel {
+    gap: 5px;
+
+    font-size: 13px;
+    letter-spacing: -0.03em;
+  }
+
+  .introduction {
+    padding-top: 40px;
+  }
+
+  .heading {
+    font-size: clamp(28px, 6.8vw, 48px);
+    font-weight: 300;
+
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .bottomLayout {
+    flex-direction: column;
+    align-items: stretch;
+
+    padding-top: 32px;
+    gap: 24px;
+  }
+
+  .truckWrapper {
+    width: 100%;
+    height: auto;
+
+    aspect-ratio: 1.4;
+  }
+
+  .truckImage {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+  }
+
+  .projectInformation {
+    width: 100%;
+    min-height: auto;
+
+    padding-bottom: 0;
+    gap: 25px;
+  }
+
+  .badges {
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .darkBadge,
+  .purpleBadge {
+    height: 39px;
+
+    padding-inline: 18px;
+
+    font-size: 13px;
+    letter-spacing: -0.025em;
+  }
+
+  .details {
+    margin: 0;
+  }
+
+  .detailRow {
+    grid-template-columns: minmax(0, 1fr) 12px auto;
+
+    column-gap: 8px;
+
+    min-height: 44px;
+    padding-block: 12px;
+  }
+
+  .detailLabel {
+    font-size: 13px;
+  }
+
+  .separator {
+    font-size: 16px;
+  }
+
+  .detailValue {
+    font-size: 13px;
+
+    white-space: normal;
+  }
+}
+
+/* =====================================
+   13. SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .container {
+    padding-inline: 18px;
+  }
+
+  .heading {
+    font-size: 27px;
+  }
+
+  .darkBadge,
+  .purpleBadge {
+    padding-inline: 13px;
+    font-size: 12px;
+  }
+
+  .detailValue {
+    max-width: 175px;
+  }
+}

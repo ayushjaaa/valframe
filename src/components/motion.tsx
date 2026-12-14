@@ -36,11 +36,12 @@ function useInView<T extends Element>(threshold = 0.2) {
 
 type RevealProps = {
   as?: ElementType;
-  variant?: "up" | "fade" | "clip" | "left" | "right" | "zoom" | "line";
+  variant?: "up" | "fade" | "clip" | "left" | "right" | "zoom" | "line" | "blur";
   delay?: number;
   className?: string;
   style?: CSSProperties;
   children?: ReactNode;
+  [key: string]: unknown;
 };
 
 /** Fades / slides / wipes its children in when scrolled into view. */
@@ -51,11 +52,13 @@ export function Reveal({
   className = "",
   style,
   children,
+  ...rest
 }: RevealProps) {
   const [ref, inView] = useInView<HTMLElement>(0.15);
   return createElement(
     as,
     {
+      ...rest,
       ref,
       className: `rv rv-${variant} ${inView ? "in" : ""} ${className}`,
       style: { ...style, "--d": `${delay}ms` } as CSSProperties,

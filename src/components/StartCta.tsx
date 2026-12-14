@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { ContactButton } from "./contact";
 import { Reveal, TextReveal } from "./motion";
-import { Section } from "./ui";
+import { ArrowButton, Section } from "./ui";
+import { site } from "@/site";
 
 // What happens after someone gets in touch — takes the guesswork out of reaching out.
 const next = [
@@ -29,12 +30,24 @@ export default function StartCta() {
               className="font-display text-[56px] leading-[1.05] uppercase md:text-[80px]"
             />
             <p className="text-[18px] leading-[1.35] text-white/70 md:text-[20px]">
-              Book a free 30-minute call. No pressure — we’ll tell you honestly what you need, and whether we’re the
+              Book a free 15-minute call. No pressure — we’ll tell you honestly what you need, and whether we’re the
               right fit.
             </p>
-            <ContactButton variant="white" className="self-start">
-              Book a Free Call
-            </ContactButton>
+            {site.generalBookingUrl ? (
+              <ArrowButton
+                variant="white"
+                href={site.generalBookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="self-start"
+              >
+                Book 15 Min Call With Us
+              </ArrowButton>
+            ) : (
+              <ContactButton variant="white" className="self-start">
+                Book 15 Min Call With Us
+              </ContactButton>
+            )}
           </div>
 
           <ol className="flex flex-col gap-4 lg:w-[480px] lg:shrink-0">

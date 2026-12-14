@@ -70,6 +70,8 @@ export function ArrowButton({
   className = "",
   onClick,
   type = "button",
+  target,
+  rel,
 }: {
   /** Renders a link when set, otherwise a button. */
   href?: string;
@@ -78,12 +80,14 @@ export function ArrowButton({
   className?: string;
   onClick?: () => void;
   type?: "button" | "submit";
+  target?: string;
+  rel?: string;
 }) {
   const red = variant === "red";
   const Tag = href ? "a" : "button";
   return (
     <Tag
-      {...(href ? { href } : { type, onClick })}
+      {...(href ? { href, target, rel } : { type, onClick })}
       className={`group flex cursor-pointer items-center rounded-[6px] border p-2 text-white transition-colors disabled:cursor-wait disabled:opacity-60 ${
         red
           ? "h-10 w-fit min-w-[131px] justify-between gap-3 border-brand text-[14px] hover:bg-brand/15"

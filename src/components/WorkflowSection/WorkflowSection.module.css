@@ -1,0 +1,841 @@
+/* ======================================
+   00. SCROLL-PINNED WRAPPER
+
+   Gives the section extra scroll room so
+   the canvas stays pinned (sticky) while
+   each card becomes "active" one by one.
+====================================== */
+
+.scrollSection {
+  position: relative;
+}
+
+.stickyWrapper {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .scrollSection {
+    height: 230vh;
+  }
+
+  .stickyWrapper {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* ======================================
+   01. DESIGN TOKENS & PARENT SECTION
+====================================== */
+
+.section {
+  --background-left: #eef0f3;
+  --background-right: #ece8f4;
+  --white-card: #fdfdfd;
+  --dark-card: #191b1d;
+  --primary-text: #111111;
+  --secondary-text: #89898e;
+  --accent: #ad98de;
+  --progress-track: #e0e1e4;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  font-family: Arial, Helvetica, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background: var(--background-left);
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* ======================================
+   02. REFERENCE CANVAS
+   Original size: 1536 × 1024
+====================================== */
+
+.canvas {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  aspect-ratio: 1536 / 1024;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(210, 194, 236, 0.12),
+      transparent 70%
+    ),
+    linear-gradient(
+      110deg,
+      #eef0f3 0%,
+      #eeedf2 50%,
+      #ece8f4 100%
+    );
+}
+
+/* ======================================
+   03. FLOATING CURSOR ANNOTATION
+====================================== */
+
+.cursorAnnotation {
+  position: absolute;
+  top: 5.76%;
+  left: 47.65%;
+
+  display: flex;
+  align-items: flex-start;
+
+  z-index: 4;
+}
+
+.cursorIcon {
+  width: 1.43cqw;
+  height: 1.43cqw;
+
+  color: #8f69ce;
+
+  flex-shrink: 0;
+}
+
+.cursorLabel {
+  position: relative;
+  top: 1.1cqw;
+  left: -0.13cqw;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 2.08cqw;
+  padding-inline: 0.85cqw;
+
+  border-radius: 0.26cqw;
+
+  background: #ddd2f1;
+
+  font-size: 1.17cqw;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+
+  color: #151519;
+
+  white-space: nowrap;
+}
+
+/* ======================================
+   04. WORKFLOW CARD CONTAINER
+====================================== */
+
+.cards {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* ======================================
+   05. SHARED CARD STYLING
+====================================== */
+
+.card {
+  position: absolute;
+
+  padding: 2.08cqw;
+
+  border: none;
+  border-radius: 1.76cqw;
+
+  overflow: hidden;
+
+  background: var(--white-card);
+  color: var(--primary-text);
+
+  box-shadow: none;
+
+  transition: color 0.3s ease;
+}
+
+/* Scroll-scrubbed dark overlay — opacity is driven directly by scroll
+   position (inline style), not a CSS-timed transition, so the fade
+   tracks the scroll in lockstep instead of snapping and animating. */
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: linear-gradient(125deg, #181a1c 0%, #1e2022 100%);
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cardContent {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  height: 100%;
+}
+
+/* ======================================
+   06. EXACT INDIVIDUAL CARD POSITIONS
+====================================== */
+
+/* Card 01 — Discover
+   X: 62px  Y: 151px
+   W: 346px H: 295px
+*/
+
+.discover {
+  top: 14.746%;
+  left: 4.036%;
+
+  width: 22.526%;
+  height: 28.809%;
+
+  padding-top: 2.08cqw;
+}
+
+/* Card 02 — Define
+   X: 424px Y: 135px
+   W: 347px H: 306px
+*/
+
+.define {
+  top: 13.184%;
+  left: 27.604%;
+
+  width: 22.591%;
+  height: 29.883%;
+
+  padding-top: 2.21cqw;
+  padding-left: 2.34cqw;
+  padding-right: 1.89cqw;
+}
+
+/* Active-card dark theme — applied to whichever card is
+   currently "active" as the user scrolls, not fixed to one card. */
+
+.cardActive {
+  color: #ffffff;
+}
+
+/* Card 03 — Design
+   X: 786px Y: 162px
+   W: 344px H: 295px
+*/
+
+.design {
+  top: 15.82%;
+  left: 51.172%;
+
+  width: 22.396%;
+  height: 28.809%;
+
+  padding-top: 2.08cqw;
+}
+
+/* Card 04 — Build & refine
+   X: 1145px Y: 135px
+   W: 353px H: 305px
+*/
+
+.build {
+  top: 13.184%;
+  left: 74.544%;
+
+  width: 22.982%;
+  height: 29.785%;
+
+  padding-top: 2.21cqw;
+}
+
+/* ======================================
+   07. CARD TYPOGRAPHY
+====================================== */
+
+.cardTitle {
+  margin: 0;
+
+  font-size: 2.344cqw;
+  font-weight: 600;
+
+  line-height: 1.16;
+  letter-spacing: -0.055em;
+
+  white-space: nowrap;
+}
+
+.cardDescription {
+  margin: 0.78cqw 0 0;
+
+  font-size: 1.302cqw;
+  font-weight: 400;
+
+  line-height: 1.27;
+  letter-spacing: -0.025em;
+}
+
+.cardDescription span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* Individual typography adjustments */
+
+.define .cardTitle {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.cardActive .cardDescription {
+  color: #f2f2f3;
+}
+
+.build .cardTitle {
+  font-size: 2.28cqw;
+}
+
+.design .cardDescription {
+  margin-top: 0.91cqw;
+}
+
+/* ======================================
+   08. CARD BOTTOM AREA
+====================================== */
+
+.cardBottom {
+  display: flex;
+  flex-direction: column;
+
+  margin-top: auto;
+  gap: 1.5cqw;
+
+  padding-bottom: 0.065cqw;
+}
+
+/* ======================================
+   09. PILL BADGE
+====================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+
+  gap: 0.78cqw;
+
+  min-height: 2.409cqw;
+
+  padding: 0.456cqw 1.04cqw;
+
+  border: none;
+  border-radius: 100px;
+
+  background: linear-gradient(110deg, #f1eef8, #e9e5f3);
+
+  font-size: 1.107cqw;
+  font-weight: 400;
+
+  line-height: 1;
+  letter-spacing: -0.027em;
+
+  color: #151519;
+
+  white-space: nowrap;
+}
+
+.badgeIcon {
+  flex-shrink: 0;
+
+  width: 1.432cqw;
+  height: 1.432cqw;
+
+  stroke-width: 1.65;
+}
+
+/* Discover badge */
+
+.discover .badge {
+  min-width: 9.31cqw;
+}
+
+/* Define badge */
+
+.define .badge {
+  min-width: 10.8cqw;
+}
+
+.cardActive .badge {
+  background: linear-gradient(110deg, #46474a, #3d3f42);
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  color: #ffffff;
+}
+
+/* Design badge */
+
+.design .badge {
+  min-width: 8.4cqw;
+}
+
+/* Build badge */
+
+.build .badge {
+  min-width: 12.24cqw;
+}
+
+/* ======================================
+   10. PROGRESS BAR CONTAINER
+====================================== */
+
+.progressContainer {
+  display: flex;
+  flex-direction: column;
+
+  gap: 0.91cqw;
+
+  margin-left: -0.326cqw;
+  margin-right: -0.326cqw;
+}
+
+/* ======================================
+   11. PROGRESS TRACK & FILL
+====================================== */
+
+.progressTrack {
+  position: relative;
+
+  width: 100%;
+  height: 0.586cqw;
+
+  overflow: hidden;
+
+  border-radius: 100px;
+
+  background: var(--progress-track);
+}
+
+.progressFill {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(90deg, #b09bde 0%, #ad96da 100%);
+}
+
+/* Dark card version */
+
+.cardActive .progressTrack {
+  background: #48494c;
+}
+
+.cardActive .progressFill {
+  background: linear-gradient(90deg, #b5a0e5 0%, #bba6e6 100%);
+}
+
+/* ======================================
+   12. PROGRESS RULER MARKS
+====================================== */
+
+.ruler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+
+  padding-inline: 0.39cqw;
+
+  height: 0.52cqw;
+}
+
+.rulerTick {
+  display: block;
+
+  flex-shrink: 0;
+
+  width: 1px;
+  height: 0.456cqw;
+
+  background: #c6c7cd;
+
+  opacity: 0.85;
+}
+
+.rulerTick:nth-child(3n + 1) {
+  background: #aeb0b7;
+}
+
+.rulerTick:nth-child(5n) {
+  opacity: 0.65;
+}
+
+.cardActive .rulerTick {
+  background: #77797c;
+}
+
+.cardActive .rulerTick:nth-child(3n + 1) {
+  background: #919296;
+}
+
+/* ======================================
+   13. INDIVIDUAL PROGRESS SPACING
+====================================== */
+
+.discover .cardBottom {
+  gap: 1.5cqw;
+}
+
+.define .cardBottom {
+  gap: 1.56cqw;
+}
+
+.design .cardBottom {
+  gap: 1.5cqw;
+}
+
+.build .cardBottom {
+  gap: 1.56cqw;
+}
+
+/* ======================================
+   14. ORIGINAL DESIGNER ARTWORK
+
+   Extracts the lower-left region from
+   the supplied complete reference.
+====================================== */
+
+.designerArtwork {
+  position: absolute;
+  inset: 0;
+
+  z-index: 2;
+  pointer-events: none;
+
+  clip-path: polygon(
+    0% 44.7%,
+    15% 44.7%,
+    15% 41.9%,
+    24% 41.9%,
+    24% 44.7%,
+    49% 44.7%,
+    49% 100%,
+    0% 100%
+  );
+}
+
+.designerImage {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: fill;
+}
+
+/* ======================================
+   15. BOTTOM RIGHT CONTENT POSITION
+====================================== */
+
+.introduction {
+  position: absolute;
+
+  top: 57.15%;
+  left: 55.34%;
+
+  width: 40%;
+
+  z-index: 3;
+}
+
+/* ======================================
+   16. MAIN TWO-TONE HEADING
+====================================== */
+
+.heading {
+  margin: 0;
+
+  font-size: 5.729cqw;
+  font-weight: 600;
+
+  line-height: 1.04;
+  letter-spacing: -0.067em;
+
+  color: #090909;
+
+  white-space: nowrap;
+}
+
+.heading span {
+  color: #89898e;
+}
+
+/* ======================================
+   17. MAIN DESCRIPTION
+====================================== */
+
+.description {
+  margin: 1.43cqw 0 0;
+
+  font-size: 1.758cqw;
+  font-weight: 400;
+
+  line-height: 1.4;
+  letter-spacing: -0.033em;
+
+  color: #111111;
+}
+
+.description span {
+  display: block;
+  white-space: nowrap;
+}
+
+/* ======================================
+   18. TABLET LAYOUT
+====================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .canvas {
+    aspect-ratio: 1536 / 1024;
+  }
+
+  .rulerTick {
+    width: 0.7px;
+  }
+
+  .cardActive .badge {
+    border-width: 0.5px;
+  }
+}
+
+/* ======================================
+   19. MOBILE LAYOUT
+====================================== */
+
+@media (max-width: 767px) {
+  .canvas {
+    aspect-ratio: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 28px;
+
+    padding: 65px 20px 40px;
+  }
+
+  .cursorAnnotation {
+    top: 20px;
+    left: 20px;
+  }
+
+  .cursorIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .cursorLabel {
+    top: 12px;
+    left: 0;
+
+    height: 26px;
+    padding-inline: 10px;
+
+    border-radius: 4px;
+
+    font-size: 13px;
+  }
+
+  .cards {
+    position: relative;
+    inset: auto;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  .card {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    height: auto;
+    min-height: 220px;
+
+    padding: 18px 15px;
+
+    border-radius: 20px;
+  }
+
+  .cardTitle,
+  .build .cardTitle {
+    font-size: clamp(17px, 4.5vw, 28px);
+    line-height: 1.2;
+
+    white-space: normal;
+  }
+
+  .cardDescription,
+  .design .cardDescription {
+    margin-top: 10px;
+
+    font-size: 13px;
+    line-height: 1.45;
+
+    letter-spacing: -0.02em;
+  }
+
+  .cardDescription span {
+    display: inline;
+    white-space: normal;
+  }
+
+  .cardBottom,
+  .discover .cardBottom,
+  .define .cardBottom,
+  .design .cardBottom,
+  .build .cardBottom {
+    gap: 15px;
+    padding-top: 18px;
+  }
+
+  .badge,
+  .discover .badge,
+  .define .badge,
+  .design .badge,
+  .build .badge {
+    min-height: 28px;
+    min-width: auto;
+
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    font-size: 11px;
+    letter-spacing: -0.03em;
+  }
+
+  .badgeIcon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .progressContainer {
+    gap: 8px;
+    margin-inline: -3px;
+  }
+
+  .progressTrack {
+    height: 6px;
+  }
+
+  .ruler {
+    padding-inline: 2px;
+    height: 6px;
+  }
+
+  .rulerTick {
+    height: 5px;
+    width: 1px;
+  }
+
+  .designerArtwork {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+    aspect-ratio: 768 / 590;
+
+    clip-path: none;
+    overflow: hidden;
+  }
+
+  .designerImage {
+    position: absolute !important;
+
+    width: 200% !important;
+    height: 173.56% !important;
+
+    top: -73.56% !important;
+    left: 0 !important;
+
+    max-width: none;
+  }
+
+  .introduction {
+    position: relative;
+    inset: auto;
+
+    width: 100%;
+  }
+
+  .heading {
+    font-size: clamp(40px, 10vw, 68px);
+    line-height: 1.08;
+
+    white-space: normal;
+  }
+
+  .description {
+    margin-top: 18px;
+
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .description span {
+    display: inline;
+    white-space: normal;
+  }
+}
+
+/* ======================================
+   20. SMALL MOBILE DEVICES
+====================================== */
+
+@media (max-width: 380px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 205px;
+    padding: 22px;
+  }
+
+  .cardTitle {
+    font-size: 25px;
+  }
+
+  .cardDescription {
+    font-size: 15px;
+  }
+}

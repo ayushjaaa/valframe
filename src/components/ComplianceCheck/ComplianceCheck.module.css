@@ -1,0 +1,486 @@
+/* =====================================
+   01. SECTION & DESIGN TOKENS
+===================================== */
+
+.section {
+  --text-primary: #151519;
+  --text-secondary: #66666e;
+  --text-muted: #85858d;
+
+  --purple: #9062d0;
+  --lavender: #e8dff6;
+
+  --card-white: #fdfdfd;
+  --border: #e7e4ee;
+
+  --pass: #2d8a4e;
+  --pass-bg: #e6f4ea;
+  --fail: #c0392b;
+  --fail-bg: #fbeaea;
+
+  position: relative;
+
+  width: 100%;
+  overflow: hidden;
+
+  container-type: inline-size;
+
+  background: #ffffff;
+
+  font-family: "Inter", Arial, sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.section,
+.section * {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   02. CONTAINER
+===================================== */
+
+.container {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 1920px;
+
+  margin-inline: auto;
+
+  padding:
+    clamp(44px, 4cqw, 72px)
+    clamp(24px, 3.5cqw, 64px)
+    clamp(44px, 4.6cqw, 84px);
+
+  gap: clamp(28px, 2.8cqw, 48px);
+}
+
+/* =====================================
+   03. HEADER
+===================================== */
+
+.header {
+  position: relative;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  padding-inline: 1.6cqw;
+
+  gap: 5cqw;
+}
+
+.bigNumber {
+  position: absolute;
+  top: -3cqw;
+  right: 1.6cqw;
+
+  font-size: 9cqw;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+
+  color: var(--purple);
+  opacity: 0.08;
+
+  pointer-events: none;
+  user-select: none;
+}
+
+.headingGroup {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+.eyebrow {
+  display: inline-block;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+
+  color: var(--purple);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+
+  max-width: 640px;
+  margin: 0;
+
+  font-size: 5.2cqw;
+  font-weight: 500;
+
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+
+  color: var(--text-primary);
+}
+
+.headingAccent {
+  color: var(--text-muted);
+}
+
+.introduction {
+  flex-shrink: 0;
+
+  width: 32%;
+  max-width: 440px;
+
+  margin: 0;
+
+  font-size: clamp(15px, 1.1cqw, 18px);
+  font-weight: 400;
+
+  line-height: 1.55;
+  letter-spacing: -0.015em;
+
+  color: var(--text-secondary);
+}
+
+/* =====================================
+   04. SEVEN-STEP APPLICATION STEPPER
+===================================== */
+
+.stepper {
+  display: flex;
+  align-items: flex-start;
+
+  width: 100%;
+
+  padding: clamp(24px, 2.2cqw, 40px);
+
+  border: 1px solid var(--border);
+  border-radius: 24px;
+
+  background: #faf9fc;
+}
+
+.stepItem {
+  position: relative;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+
+  min-width: 0;
+  text-align: center;
+}
+
+.stepCircle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+  border: 1.5px solid #d3cde3;
+
+  color: var(--text-secondary);
+
+  font-size: 14px;
+  font-weight: 600;
+
+  font-variant-numeric: tabular-nums;
+}
+
+.stepCircleActive {
+  border-color: var(--purple);
+
+  background: linear-gradient(135deg, #ede5fa, #e4daf5);
+
+  color: var(--purple);
+}
+
+.stepLabel {
+  margin-top: 10px;
+
+  font-size: 12.5px;
+  font-weight: 500;
+
+  line-height: 1.3;
+
+  color: var(--text-muted);
+}
+
+.stepLabelActive {
+  color: var(--purple);
+  font-weight: 600;
+}
+
+.stepConnector {
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 18px);
+
+  width: calc(100% - 36px);
+  height: 1.5px;
+
+  background: #d3cde3;
+}
+
+/* =====================================
+   05. BYTE-SIGNATURE VERIFICATION PANEL
+===================================== */
+
+.verificationPanel {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+
+  padding: clamp(28px, 2.6cqw, 44px);
+
+  border: 1px solid var(--border);
+  border-radius: 28px;
+
+  background: var(--card-white);
+}
+
+.verificationHeader {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.verificationIcon {
+  width: 24px;
+  height: 24px;
+
+  color: var(--purple);
+}
+
+.verificationTitle {
+  margin: 0;
+
+  font-size: clamp(18px, 1.5cqw, 24px);
+  font-weight: 500;
+
+  letter-spacing: -0.03em;
+
+  color: var(--text-primary);
+}
+
+/* =====================================
+   06. FILE VERIFICATION ROWS
+===================================== */
+
+.fileRows {
+  display: flex;
+  flex-direction: column;
+
+  gap: 14px;
+
+  margin-top: clamp(20px, 1.8cqw, 32px);
+}
+
+.fileRow {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  padding: clamp(16px, 1.4cqw, 22px) clamp(18px, 1.6cqw, 26px);
+
+  border-radius: 16px;
+
+  border: 1px solid transparent;
+}
+
+.fileRowPass {
+  background: var(--pass-bg);
+  border-color: #cfe8d7;
+}
+
+.fileRowFail {
+  background: var(--fail-bg);
+  border-color: #f2d4d0;
+}
+
+.fileIcon {
+  flex-shrink: 0;
+
+  width: 26px;
+  height: 26px;
+}
+
+.fileRowPass .fileIcon {
+  color: var(--pass);
+}
+
+.fileRowFail .fileIcon {
+  color: var(--fail);
+}
+
+.fileDetails {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  flex: 1;
+
+  gap: 4px;
+}
+
+.fileName {
+  font-size: clamp(14.5px, 1.05cqw, 17px);
+  font-weight: 600;
+
+  color: var(--text-primary);
+}
+
+.fileMeta {
+  font-size: clamp(13px, 0.95cqw, 15px);
+  color: var(--text-secondary);
+}
+
+.fileMeta code {
+  padding: 1px 6px;
+
+  border-radius: 6px;
+
+  background: rgba(0, 0, 0, 0.06);
+
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92em;
+}
+
+.fileStatus {
+  flex-shrink: 0;
+
+  padding: 6px 14px;
+
+  border-radius: 100px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.fileRowPass .fileStatus {
+  background: var(--pass);
+  color: #ffffff;
+}
+
+.fileRowFail .fileStatus {
+  background: var(--fail);
+  color: #ffffff;
+}
+
+/* =====================================
+   07. VERIFICATION FOOTNOTE
+===================================== */
+
+.verificationNote {
+  margin: clamp(18px, 1.6cqw, 28px) 0 0;
+
+  font-size: clamp(14px, 1cqw, 16px);
+  font-weight: 400;
+
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+
+  color: var(--text-secondary);
+}
+
+/* =====================================
+   08. TABLET
+===================================== */
+
+@media (max-width: 1100px) {
+  .container {
+    padding: 64px 32px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding-inline: 0;
+    gap: 20px;
+  }
+
+  .introduction {
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .stepper {
+    flex-wrap: wrap;
+    gap: 24px 0;
+  }
+
+  .stepItem {
+    flex: 0 0 25%;
+  }
+
+  .stepConnector {
+    display: none;
+  }
+}
+
+/* =====================================
+   09. MOBILE
+===================================== */
+
+@media (max-width: 640px) {
+  .container {
+    padding: 48px 20px;
+    gap: 32px;
+  }
+
+  .heading {
+    font-size: clamp(28px, 7.5vw, 38px);
+  }
+
+  .introduction {
+    font-size: 15px;
+  }
+
+  .stepper {
+    padding: 20px;
+  }
+
+  .stepItem {
+    flex: 0 0 50%;
+  }
+
+  .stepLabel {
+    font-size: 11.5px;
+  }
+
+  .verificationPanel {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .fileRow {
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 14px 16px;
+  }
+
+  .fileStatus {
+    margin-left: 42px;
+  }
+}
